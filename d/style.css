@@ -1,0 +1,73 @@
+/* D. Between the live shop and A: the shop's light ground, black grotesque and black buttons,
+   plus the jars, price stickers and jokes of A. Colour is quiet, the fun is in the goods and the quiz. */
+:root { --jelly: #ffd888; --cool: #dde6ea; --honey: #f6e4c3; --rose: #f2dcd5; --sage: #dde4d2; --sand: #e9e5df; --lilac: #e3dfee; --sticker: #ffc62e; }
+body { background: #fff; }
+h1, h2 { font-weight: 650; letter-spacing: -.055em; line-height: .96; }
+h2 { font-size: clamp(2.5rem, 6.2vw, 5.8rem); }
+.top { background: var(--light); }
+.hero { background: var(--light); padding: 14px var(--pad) 0; overflow: hidden; }
+.hero h1 { font-size: 17vw; line-height: .9; margin-left: -.04em; } .hero h1 span { display: block; }
+.pitch p { margin: 16px 0 18px; line-height: 1.38; max-width: 36ch; } .pitch .button { width: 100%; min-height: 58px; font-size: 1.125rem; }
+.crowd { position: relative; display: flex; align-items: flex-end; justify-content: space-between; margin: 0 -8px; padding-top: 40vw; }
+.crowd a { position: relative; display: block; flex: none; margin-inline: -2.2%; z-index: 1; animation: rise .7s cubic-bezier(.2, 1.2, .4, 1) both; }
+.crowd a:nth-child(3) { animation-delay: .08s; z-index: 2; } .crowd a:nth-child(4) { animation-delay: .16s; } .crowd a:nth-child(5) { animation-delay: .24s; z-index: 2; }
+.crowd img { width: 100%; transition: transform .25s; transform-origin: bottom; } .crowd a:hover img { transform: rotate(-3deg); }
+.crowd .back { position: absolute; z-index: 0; top: 1%; right: 2%; margin: 0; }
+.sticker { position: absolute; top: -24px; left: 50%; transform: translateX(-50%) rotate(-7deg); background: var(--sticker); border-radius: 99px; padding: 5px 12px; font-size: 1rem; font-weight: 650; letter-spacing: -.03em; white-space: nowrap; }
+.crowd a:nth-child(even) .sticker { transform: translateX(-50%) rotate(6deg); background: #fff; }
+.crowd .back .sticker { top: 13%; left: 25%; background: var(--ink); color: #fff; font-size: 1.1875rem; padding: 7px 15px; transform: translateX(-50%) rotate(-8deg); }
+@keyframes rise { from { transform: translateY(50%); opacity: 0; } }
+.hits { padding-inline: clamp(10px, 1.6vw, 26px); }
+.hits header, .all { margin-inline: calc(var(--pad) - clamp(10px, 1.6vw, 26px)); }
+.hits header { display: grid; gap: 10px; margin-bottom: 26px; }
+.bento { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 10px; }
+.bento li { border-radius: 20px; overflow: hidden; background: var(--c); }
+.bento a { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 330px; padding: 16px 14px 14px; text-decoration: none; }
+.bento h3 { font-size: 1.1875rem; line-height: 1.1; } .bento p { font-size: .9375rem; line-height: 1.32; margin-top: 6px; }
+.bento figure { flex: 1; min-height: 130px; position: relative; margin: 10px 0; }
+.bento figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1); } .bento a:hover figure img { transform: rotate(-4deg) scale(1.06); }
+.price { font-size: 1.625rem; font-weight: 650; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
+.pill { margin-top: 10px; display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 500; transition: background-color .15s; } .bento a:hover .pill { background: #3a3835; }
+.bento .full { grid-column: 1 / -1; } .bento .tall { grid-row: span 2; }
+.bento .full h3 { font-size: 1.75rem; } .bento .full p { font-size: 1.0625rem; max-width: 34ch; } .bento .full .price { font-size: 2.75rem; } .full .pill { min-height: 56px; }
+.bento .jelly a { min-height: 500px; padding: 22px 18px 18px; } .jelly figure { margin: 0 -22px; } .jelly figure img { transform: scale(1.1); } .bento .jelly a:hover img { transform: scale(1.16) rotate(-4deg); } .mix figure { min-height: 230px; }
+.all { margin-top: 28px; display: grid; gap: 16px; } .all .checked { margin: 0; }
+/* quiz */
+.quiz { background: var(--light); padding-inline: 0; overflow: hidden; }
+.quiz > header { padding: 0 var(--pad); display: grid; gap: 12px; margin-bottom: 26px; }
+.cards { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; } .cards::-webkit-scrollbar { display: none; }
+.card { scroll-snap-align: start; } .card h3 { min-height: 2.3em; }
+.card { background: #fff; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.card > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card > div { padding: 18px 16px 18px; display: grid; gap: 14px; align-content: start; }
+.card h3 { font-size: 1.5rem; font-weight: 600; }
+.answers { display: grid; gap: 8px; }
+.answers button { font: 500 1.0625rem/1.2 Onest, sans-serif; color: inherit; text-align: left; min-height: 50px; padding: 10px 18px; border: 0; border-radius: 99px; background: var(--light); cursor: pointer; transition: background-color .15s; }
+.answers button:hover:enabled { background: var(--rule); } .answers button:disabled { cursor: default; color: var(--soft); }
+.answers .right:disabled { background: var(--sticker); color: var(--ink); } .answers .right::after { content: ': верно'; font-weight: 650; } .answers .wrong:disabled { background: none; box-shadow: inset 0 0 0 1.5px var(--rule); text-decoration: line-through; }
+.answers button:not(.right)::after { content: none; } .answers button.right:enabled::after { content: none; }
+.tell { display: grid; gap: 4px; justify-items: start; } .tell[hidden] { display: none; } .tell p { animation: pop .3s both; } @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+.score { margin: 24px var(--pad) 0; font-size: clamp(1.5rem, 3vw, 2.6rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; max-width: 24ch; } .score:empty { margin: 0; } .tell:focus { outline: none; }
+/* keeper */
+.keeper { padding: 0; display: grid; } .keeper img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 66% 50%; }
+.keeper div { padding: 34px var(--pad) var(--gap); display: grid; gap: 16px; justify-items: start; } .keeper p { font-size: 1.125rem; }
+.delivery { background: var(--light); display: grid; gap: 28px; } .delivery div > p { margin-top: 16px; font-size: 1.125rem; max-width: 46ch; }
+footer .phone { font-weight: 650; }
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: 1fr 1.12fr; column-gap: 24px; min-height: min(calc(100svh - 84px), 780px); padding-top: 0; }
+  .hero .text { display: flex; flex-direction: column; padding-block: 34px 52px; position: relative; z-index: 3; } .hero h1 { font-size: min(10.2vw, 20svh); white-space: nowrap; }
+  .pitch { margin-top: auto; } .pitch p { font-size: 1.3125rem; } .pitch .button { width: auto; min-width: 250px; min-height: 62px; }
+  .crowd { align-self: end; margin: 0 -1vw 0 0; padding-top: 15vw; } .crowd .back { top: 0; right: -3%; }
+  .sticker { font-size: 1.375rem; top: -32px; padding: 7px 17px; } .crowd .back .sticker { font-size: 1.75rem; padding: 10px 22px; left: 52%; top: 5%; }
+  .hits header, .quiz > header { grid-template-columns: 1fr auto; align-items: end; margin-bottom: 40px; }
+  .bento { grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(380px, auto); gap: 16px; } .bento li { border-radius: 28px; } .bento a { padding: 26px 24px 24px; }
+  .bento h3 { font-size: 1.5rem; } .bento p { font-size: 1.0625rem; } .price { font-size: 2.125rem; } .bento .full { grid-column: span 2; } .bento .jelly { grid-row: span 2; }
+  .bento .jelly a { padding: 34px 32px 32px; } .bento .jelly h3 { font-size: 3rem; font-weight: 600; } .bento .jelly p { font-size: 1.25rem; } .bento .jelly .price { font-size: 5rem; }
+  .pill { align-self: start; padding: 0 28px; min-height: 52px; } .bento .full .pill { padding: 0 34px; }
+  .bento .mix a { padding-right: 49%; } .bento .mix figure { position: absolute; right: 2%; top: 20px; bottom: 20px; width: 45%; margin: 0; } .bento .mix .price { margin-top: auto; }
+  .all { grid-template-columns: 1fr auto; align-items: center; margin-top: 40px; }
+  .cards { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 16px; overflow: visible; } .card { border-radius: 28px; } .card > div { padding: 24px; gap: 18px; } .card h3 { font-size: 1.75rem; min-height: 2.3em; } .score { margin-top: 36px; max-width: none; }
+  .quiz > header p { max-width: 34ch; }
+  .keeper { grid-template-columns: 1.5fr 1fr; } .keeper img { height: 100%; min-height: 620px; aspect-ratio: auto; } .keeper div { align-content: center; padding-block: 72px; gap: 22px; } .keeper h2 { font-size: clamp(2.4rem, 4.2vw, 4.4rem); }
+  .delivery { grid-template-columns: 1fr 1.2fr; gap: 56px; }
+}

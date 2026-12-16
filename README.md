@@ -2,7 +2,7 @@
 
 Three static drafts of a home page for the shop apiland.ru. Not the live site.
 
-The three bold designs are in `a/`, `b/`, `c/`. The calm first versions are kept in `v1/`.
+The designs are in `a/`, `b/`, `c/` and `d/`; `d/` is the newest. The calm first versions are kept in `v1/`.
 
 `build.mjs` holds the texts and writes the pages: `node build.mjs`. `base.css` is shared, each folder has its own `style.css`. No dependencies.
 
