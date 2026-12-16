@@ -1,64 +1,63 @@
-/* B. The year at the apiary: the beekeeper fills the first screen, goods follow the harvest months */
-.hero { position: relative; min-height: min(calc(100svh - 64px), 780px); padding: 26px var(--pad) 28px; display: flex; flex-direction: column; color: #fff; overflow: hidden; isolation: isolate; background: #17365f; }
-.hero picture { position: absolute; inset: 0; z-index: -2; }
-.hero picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(8 24 48 / .72), rgb(8 24 30 / .42) 46%, transparent 62%, transparent 78%, rgb(0 0 0 / .5)); }
-.hero h1 { font-size: clamp(2.6rem, 12.4vw, 3.6rem); letter-spacing: -.05em; line-height: .95; }
-.hero p { margin-top: 16px; max-width: 34ch; line-height: 1.42; }
-.hero .button { margin-top: auto; align-self: stretch; }
-.year h2 + p { margin-top: 16px; }
-.months { margin-top: 40px; display: grid; gap: 44px; }
-.months > li { border-top: 2px solid var(--ink); padding-top: 14px; }
-.months > li > a { display: grid; gap: 14px; text-decoration: none; }
-.month { display: block; font-size: clamp(3rem, 15vw, 4rem); font-weight: 500; letter-spacing: -.06em; line-height: .9; }
-.months figure { aspect-ratio: 4 / 3; overflow: hidden; background: var(--light); }
-.months figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
-.months a:hover figure img { transform: scale(1.04); }
-.months .jar img { object-position: 50% 62%; }
-.months h3 { font-size: 1.625rem; }
-.months p { color: var(--soft); }
-.price { font-size: 1.5rem; font-weight: 500; letter-spacing: -.04em; }
-.price small { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
-.go { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.main .go { justify-content: center; min-height: 54px; padding: 0 30px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; }
-.body { display: grid; gap: 8px; align-content: start; }
-.also { margin-top: 56px; display: grid; gap: 22px; }
-.also h3 { font-size: 1.625rem; }
-.also li a { display: grid; grid-template-columns: 92px 1fr; gap: 4px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--rule); text-decoration: none; }
-.also li:last-child a { border-bottom: 1px solid var(--rule); }
-.also img { width: 92px; height: 92px; object-fit: cover; }
-.also b { font-weight: 500; font-size: 1.1875rem; line-height: 1.2; letter-spacing: -.02em; display: block; }
-.also .price { display: block; font-size: 1.25rem; margin-top: 4px; }
-.also .button { justify-self: stretch; }
-.keeper { background: #fff; display: grid; gap: 28px; }
-.keeper h2 + p { margin-top: 18px; }
-.keeper p + p { margin-top: 14px; }
-.life { display: grid; gap: 18px; }
-.life li { border-top: 1px solid var(--ink); padding-top: 12px; display: grid; gap: 4px; line-height: 1.4; }
-.life b { font-size: 1.75rem; font-weight: 500; letter-spacing: -.04em; }
-.wide { width: 100%; height: 300px; object-fit: cover; }
-.delivery { display: grid; gap: 32px; }
-.visit { margin-top: 18px; }
+/* B. The magazine: narrow giant capitals, Anton cut out in front of the headline, each harvest month is a colour */
+:root { --pink: #ffa3cd; --green: #10362b; --yellow: #ffe14a; --lilac: #c3b1ff; --orange: #ff8a2b; --cream: #fbf3ea; }
+body { background: var(--cream); color: var(--green); }
+h1, h2, .word, .price, .life b { font-family: Sofia, Onest, sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; line-height: .8; }
+h2 { font-size: clamp(4.2rem, 13vw, 12rem); }
+.button { background: var(--green); } .button:hover { background: #205a49; }
+.top { background: var(--pink); }
+.hero { position: relative; background: var(--pink); padding: 16px var(--pad) 0; overflow: hidden; min-height: min(calc(100svh - 64px), 800px); display: flex; flex-direction: column; }
+.hero h1 { font-size: 17.7vw; line-height: .82; }
+.hero h1 span { display: block; white-space: nowrap; }
+.hero .anton { flex: 1 1 0; min-height: 190px; width: 108%; max-width: none; margin: 6px -4% 0; object-fit: cover; object-position: 50% 0; animation: up .8s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes up { from { transform: translateY(18%); } }
+.pitch { position: relative; z-index: 2; margin: 0 calc(var(--pad) * -1) 0; padding: 18px var(--pad) 20px; background: var(--green); color: #fff; display: grid; gap: 14px; }
+.pitch p { line-height: 1.38; font-weight: 500; }
+.pitch .button { background: var(--yellow); color: var(--green); min-height: 56px; font-size: 1.125rem; } .pitch .button:hover { background: #fff; }
+.year { padding: 0; }
+.year > header { padding: 60px var(--pad) 34px; display: grid; gap: 14px; }
+.months li { background: var(--c); color: var(--t, var(--green)); overflow: hidden; }
+.months a { display: grid; grid-template-columns: minmax(0, 1fr); padding: 22px var(--pad) 34px; text-decoration: none; }
+.word { display: block; white-space: nowrap; font-size: var(--s); margin-left: -.02em; padding-top: var(--m, 0); }
+.months img { justify-self: end; width: 72%; margin-top: -16%; position: relative; transition: transform .4s cubic-bezier(.2, 1.3, .4, 1); }
+.months a:hover img { transform: rotate(-4deg) scale(1.04); }
+.months .bag { width: 104%; max-width: none; margin: -12% -10% 0 0; }
+.months .round { width: 74%; aspect-ratio: 1; object-fit: cover; object-position: 50% 42%; border-radius: 50%; margin-top: -9%; }
+.info { display: grid; gap: 8px; margin-top: 18px; }
+.info h3 { font-size: 1.75rem; } .info p { font-size: 1.0625rem; }
+.price { font-size: 4.2rem; margin-top: 8px; white-space: nowrap; } .price small { font: 500 1.0625rem Onest, sans-serif; text-transform: none; letter-spacing: 0; }
+.pill { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border-radius: 99px; background: var(--t, var(--green)); color: var(--pt, #fff); font-weight: 500; font-size: 1.125rem; margin-top: 6px; }
+.also { display: grid; }
+.also a { background: var(--c); padding: 32px var(--pad) 32px; display: grid; gap: 14px; text-decoration: none; align-content: start; overflow: hidden; }
+.also img { height: 220px; width: 100%; object-fit: contain; transition: transform .4s; } .also a:hover img { transform: rotate(3deg) scale(1.05); }
+.also .pill { align-self: end; }
+.all { padding: 34px var(--pad) 60px; display: grid; gap: 14px; } .all .checked { margin: 0; }
+.keeper { background: var(--green); color: #fff; padding: 0; }
+.keeper > img { width: 100%; }
+.keeper h2 { color: var(--yellow); font-size: 18.4vw; margin-top: -.42em; position: relative; padding-inline: var(--pad); }
+.keeper h2 span { display: block; white-space: nowrap; }
+.tell { padding: 26px var(--pad) 60px; display: grid; gap: 16px; }
+.tell p { font-size: 1.125rem; }
+.life { display: grid; margin-top: 14px; } .life li { display: grid; grid-template-columns: 8.4rem 1fr; gap: 14px; align-items: center; border-top: 1px solid #4b6b60; padding: 12px 0; line-height: 1.35; }
+.life b { font-size: 2.9rem; color: var(--pink); padding-top: .08em; }
+.delivery { display: grid; gap: 24px; } .delivery p { margin-top: 16px; font-size: 1.125rem; }
+.rows > div { border-color: var(--green); } .rows dd, .soft { color: #35574c; }
+.more { text-decoration-color: var(--green); }
+footer { background: var(--pink); color: var(--green); } footer .medicine, footer nav a, footer .mail, footer .phone { color: var(--green); } footer nav { border-color: var(--green); }
+footer .phone { font: 900 clamp(3rem, 8vw, 7rem)/1 Sofia, sans-serif; letter-spacing: -.02em; }
 @media (min-width: 900px) {
-  .hero { min-height: min(calc(100svh - 84px), 820px); padding: 56px var(--pad) 48px; }
-  .hero::after { background: linear-gradient(90deg, rgb(8 20 16 / .82), rgb(8 20 16 / .66) 40%, transparent 66%); }
-  .hero picture img { object-position: 60% 60%; }
-  .hero h1 { font-size: clamp(4rem, 6.8vw, 7rem); max-width: 7em; }
-  .hero p { font-size: 1.25rem; max-width: 36ch; margin-top: 28px; }
-  .hero .button { align-self: start; }
-  .months { margin-top: 64px; gap: 0; }
-  .months > li { padding: 26px 0 64px; }
-  .months > li > a { grid-template-columns: 1.15fr 1.3fr 1fr; gap: 32px; align-items: start; }
-  .month { font-size: clamp(4.4rem, 7.6vw, 8rem); }
-  .months h3 { font-size: 2rem; }
-  .months .main figure { aspect-ratio: 1; }
-  .body { gap: 14px; justify-items: start; }
-  .also { margin-top: 0; border-top: 2px solid; padding-top: 26px; grid-template-columns: 1.15fr 2.35fr; gap: 32px; align-items: start; }
-  .also h3 { font-size: 2rem; }
-  .also .button { justify-self: start; grid-column: 2; }
-  .keeper { grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .life { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .life b { font-size: 2.5rem; }
-  .wide { height: min(46vw, 640px); }
-  .delivery { grid-template-columns: 1fr 1.4fr; gap: 56px; }
+  .hero { min-height: min(calc(100svh - 84px), 860px); padding-top: 22px; }
+  .hero h1 { font-size: min(11.6vw, 21svh); line-height: .84; position: relative; }
+  .hero .anton { position: absolute; width: min(43vw, 76svh); height: auto; margin: 0; right: .5vw; bottom: -12%; }
+  .pitch { margin: auto 0 44px; width: min(500px, 42vw); background: none; color: var(--green); padding: 0; gap: 20px; justify-items: start; } .pitch p { font-size: 1.25rem; }
+  .pitch .button { background: var(--green); color: #fff; min-height: 64px; padding: 0 42px; }
+  .year > header { padding: 110px var(--pad) 48px; grid-template-columns: 1fr auto; align-items: end; }
+  .months a { grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr) minmax(0, .95fr); gap: 0 28px; align-items: center; min-height: 520px; padding-block: 36px; }
+  .word { font-size: var(--d); grid-column: 1 / 3; grid-row: 1; } .months img, .months .bag { grid-column: 2; grid-row: 1; width: 100%; max-height: 440px; object-fit: contain; margin: 0; justify-self: center; } .months .bag { width: 128%; max-width: none; margin-left: -20%; justify-self: start; }
+  .months .round { width: 400px; height: 400px; max-height: none; object-fit: cover; } .info { grid-column: 3; grid-row: 1; margin: 0; gap: 14px; justify-items: start; } .info h3 { font-size: 2.125rem; } .price { font-size: 6.5rem; }
+  .also { grid-template-columns: 1fr 1fr; } .also a { padding-block: 44px; gap: 32px; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; } .also img { height: 340px; }
+  .all { grid-template-columns: auto 1fr; gap: 32px; align-items: center; padding-block: 48px 110px; }
+  .keeper { position: relative; } .keeper > img { height: min(60vw, 860px); object-fit: cover; object-position: 50% 30%; } .keeper h2 { font-size: 12.8vw; }
+  .tell { grid-template-columns: 1fr 1fr; gap: 56px; padding-block: 44px 110px; align-items: start; } .tell p { font-size: 1.375rem; } .tell p + p { margin-top: 18px; } .life { margin: 0; } .life b { font-size: 5rem; } .life li { grid-template-columns: 14.5rem 1fr; } .also .info { grid-column: 2; } .also img { grid-row: 1; }
+  .delivery { grid-template-columns: 1fr 1fr; gap: 56px; } .delivery h2 { font-size: 9vw; }
 }
+@supports (animation-timeline: view()) { .word { animation: drift linear both; animation-timeline: view(); } @keyframes drift { from { transform: translateX(7%); } 45%, to { transform: none; } } }

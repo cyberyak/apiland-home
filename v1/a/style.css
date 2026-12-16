@@ -1,0 +1,60 @@
+/* A. The counter: goods stand on a shelf, the price hangs from its edge */
+body { background: var(--light); }
+.hero { padding: 28px var(--pad) 30px; display: grid; gap: 16px; }
+.hero h1 { font-size: clamp(2.3rem, 10.4vw, 3rem); letter-spacing: -.05em; }
+.hero p { color: var(--soft); line-height: 1.4; }
+.jars { display: none; }
+.chips { display: flex; gap: 8px; overflow-x: auto; margin: 6px calc(var(--pad) * -1) 0; padding: 3px var(--pad); scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; background: #fff; font-weight: 500; text-decoration: none; }
+.chips a:hover { background: var(--ink); color: #fff; }
+.shelf { background: #fff; padding-block: 36px var(--gap); }
+.shelf h2 { margin-bottom: 8px; }
+.goods { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 14px; margin-top: 26px; }
+.goods a { display: grid; grid-template-rows: auto auto 1fr auto; height: 100%; text-decoration: none; }
+.goods figure { aspect-ratio: 1; background: var(--light); border-bottom: 5px solid var(--ink); overflow: hidden; }
+.goods figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.goods a:hover img { transform: scale(1.04); }
+.goods .white img { mix-blend-mode: multiply; object-fit: contain; }
+.goods .stand img { object-position: bottom; }
+.tag { justify-self: start; background: var(--ink); color: #fff; margin-left: 12px; padding: 4px 12px 8px; border-radius: 0 0 8px 8px; font-size: 1.1875rem; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; }
+.goods .text { padding-top: 12px; display: grid; gap: 6px; align-content: start; }
+.goods .text p { color: var(--soft); font-size: .9375rem; line-height: 1.4; }
+.goods h3 { font-size: 1.125rem; }
+.goods .go { margin-top: 10px; display: flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.goods .big { grid-column: 1 / -1; }
+.big figure { aspect-ratio: 4 / 3; }
+.big .tag { font-size: 1.625rem; padding: 6px 16px 10px; }
+.big h3 { font-size: 1.875rem; }
+.goods .big .text p { font-size: 1.0625rem; }
+.goods .big .go { justify-self: stretch; justify-content: center; min-height: 54px; margin-top: 16px; padding: 0 30px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; }
+.all { margin-top: 44px; display: grid; gap: 16px; border-top: 1px solid var(--rule); padding-top: 28px; }
+.all h3 { font-size: 1.5rem; }
+.keeper { background: var(--paper); padding-top: 0; padding-inline: 0; }
+.keeper img { width: 100%; }
+.keeper div { padding: 32px var(--pad) 0; display: grid; gap: 18px; justify-items: start; }
+.delivery { display: grid; gap: 32px; }
+.delivery h2 + p { margin-top: 18px; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 56px; padding-block: 40px 36px; gap: 20px 40px; }
+  .hero h1 { font-size: clamp(3.4rem, 5.6vw, 6rem); }
+  .hero > p { font-size: 1.1875rem; max-width: 44ch; }
+  .jars { display: block; grid-column: 2; grid-row: 1 / 4; height: 100%; min-height: 360px; position: relative; overflow: hidden; }
+  .jars img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+  .chips { margin: 8px 0 0; padding-inline: 3px; flex-wrap: wrap; overflow: visible; align-self: end; }
+  .shelf { padding-top: 64px; }
+  .goods { grid-template-columns: repeat(4, 1fr); gap: 56px 24px; margin-top: 40px; }
+  .goods .big { grid-column: span 2; }
+  .big figure { aspect-ratio: auto; }
+  .goods h3 { font-size: 1.375rem; } .big h3 { font-size: 2.5rem; }
+  .goods .text p { font-size: 1rem; } .tag { font-size: 1.5rem; }
+  .goods .big .go { justify-self: start; }
+  .big a { grid-template-rows: 1fr auto auto auto; }
+  .big figure { min-height: 0; position: relative; } .big figure img { position: absolute; inset: 0; }
+  .all { grid-template-columns: 1fr auto; align-items: center; } .all h3 { font-size: 2.25rem; }
+  .keeper { display: grid; grid-template-columns: 1.5fr 1fr; padding: 0; background: #fff; }
+  .keeper img { height: 100%; object-fit: cover; }
+  .keeper div { align-content: center; padding: 72px var(--pad); }
+  .keeper h2 { font-size: clamp(2rem, 3.4vw, 3.4rem); }
+  .delivery { grid-template-columns: 1fr 1.4fr; gap: 56px; }
+}

@@ -1,7 +1,15 @@
-/* Shared by all three designs: the brand of matmol.ru */
+/* Shared by the three bold designs. Each folder sets its own colours and display font. */
 @font-face { font-family: Onest; src: url(fonts/onest-cyrillic-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: Onest; src: url(fonts/onest-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: Onest; src: url(fonts/onest-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+20AD-20C0; }
+@font-face { font-family: Dela; src: url(fonts/dela-gothic-one-cyrillic.woff2) format('woff2'); font-display: swap; unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: Dela; src: url(fonts/dela-gothic-one-latin.woff2) format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: Dela; src: url(fonts/dela-gothic-one-latin-ext.woff2) format('woff2'); font-display: swap; unicode-range: U+20AD-20C0; }
+@font-face { font-family: Sofia; src: url(fonts/sofia-sans-extra-condensed-cyrillic.woff2) format('woff2'); font-weight: 1 1000; font-display: swap; unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: Sofia; src: url(fonts/sofia-sans-extra-condensed-latin.woff2) format('woff2'); font-weight: 1 1000; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: Sofia; src: url(fonts/sofia-sans-extra-condensed-latin-ext.woff2) format('woff2'); font-weight: 1 1000; font-display: swap; unicode-range: U+20AD-20C0; }
+@font-face { font-family: Unbounded; src: url(fonts/unbounded-cyrillic.woff2) format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: Unbounded; src: url(fonts/unbounded-latin.woff2) format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
 :root { --paper: #e9e7e5; --light: #f3f2f0; --ink: #141413; --soft: #5b5956; --rule: #c9c6c2; --hot: #ff6a13; --pad: clamp(20px, 3.4vw, 56px); --gap: clamp(64px, 8vw, 120px); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
@@ -32,7 +40,7 @@ p { text-wrap: pretty; max-width: 56ch; }
 .top nav a.button:hover { text-decoration: none; }
 section { padding: var(--gap) var(--pad); }
 .rows > div { border-top: 1px solid var(--rule); padding: 16px 0; display: grid; gap: 4px; }
-.rows > div:last-child { border-bottom: 1px solid var(--rule); }
+.rows > div:last-child { border-bottom: 1px solid; }
 .rows dt { font-weight: 500; font-size: 1.125rem; letter-spacing: -.02em; }
 .rows dd { color: var(--soft); }
 .checked { font-size: .9375rem; color: var(--soft); margin-top: 28px; }
@@ -53,4 +61,4 @@ footer small { font-size: .9375rem; display: grid; gap: 4px; }
   footer { grid-template-columns: 1fr 1fr; padding-block: 72px 48px; }
   footer nav, footer small { grid-column: 1 / -1; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

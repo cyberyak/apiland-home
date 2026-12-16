@@ -1,0 +1,70 @@
+/* C. One product first: royal jelly on black, the buyer picks a weight at once */
+.top { background: var(--ink); color: #fff; }
+.top .logo img { filter: invert(1); }
+.top nav a.button { background: #fff; color: var(--ink); }
+.hero { background: var(--ink); color: #fff; padding: 14px var(--pad) 36px; display: grid; gap: 14px; overflow: hidden; }
+.hero .name { font-size: 1.125rem; font-weight: 500; letter-spacing: -.02em; }
+.hero h1 { font-size: clamp(2.9rem, 14.2vw, 4rem); letter-spacing: -.06em; line-height: .92; margin-top: 10px; }
+.hero h1 span { display: block; }
+.bag { width: 78%; max-width: 420px; margin: -14px -8% -6px auto; transform: rotate(-4deg); filter: drop-shadow(0 22px 34px rgb(255 106 19 / .22)); }
+.lead { color: #cfccc8; line-height: 1.42; max-width: 42ch; }
+fieldset { border: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; min-width: 0; }
+legend { padding-bottom: 10px; font-weight: 500; }
+fieldset label { position: relative; display: grid; gap: 2px; padding: 10px 12px; min-height: 66px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px #6b6864; cursor: pointer; font-weight: 500; font-size: 1.25rem; letter-spacing: -.03em; line-height: 1.2; }
+fieldset small { font-size: .875rem; font-weight: 400; letter-spacing: 0; color: #cfccc8; }
+fieldset input { position: absolute; opacity: 0; inset: 0; }
+fieldset label:has(:checked) { background: #fff; color: var(--ink); }
+fieldset label:has(:checked) small { color: var(--soft); }
+fieldset label:has(:focus-visible) { outline: 3px solid var(--hot); outline-offset: 3px; }
+.hero .button { width: 100%; }
+.save { color: #cfccc8; font-size: .9375rem; min-height: 1.5em; }
+.others { background: var(--light); }
+.others h2 + p { margin-top: 14px; }
+.list { margin-top: 28px; }
+.list a { display: grid; grid-template-columns: 96px 1fr; gap: 0 18px; align-items: center; padding: 16px 0; border-top: 1px solid var(--rule); text-decoration: none; }
+.list li:last-child a { border-bottom: 1px solid var(--rule); }
+.list figure { width: 96px; height: 96px; overflow: hidden; background: #fff; grid-row: 1 / 3; }
+.list img { width: 100%; height: 100%; object-fit: cover; }
+.list .contain img { object-fit: contain; }
+.list h3 { font-size: 1.25rem; margin-bottom: 4px; }
+.list p { color: var(--soft); font-size: .9375rem; line-height: 1.4; }
+.list .price { grid-column: 2; font-size: 1.25rem; font-weight: 500; letter-spacing: -.03em; margin-top: 6px; }
+.list .go { display: none; }
+.others > .button { margin-top: 32px; width: 100%; }
+.what { display: grid; gap: 32px; }
+.what .pic { width: 100%; }
+.what h2 + p { margin-top: 18px; }
+.what .rows { margin-top: 26px; }
+.keeper { padding: 0; background: #fff; }
+.keeper img { width: 100%; }
+.keeper div { padding: 36px var(--pad) var(--gap); display: grid; gap: 18px; justify-items: start; }
+.cold h2 { max-width: 14ch; }
+.way { margin-top: 32px; display: grid; gap: 24px; }
+.way li { border-top: 2px solid var(--ink); padding-top: 12px; display: grid; gap: 6px; align-content: start; }
+.way p { color: var(--soft); }
+.way h3 { font-size: 1.5rem; }
+.cold .rows { margin-top: 44px; }
+.cold .more { margin-top: 16px; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.05fr 1fr; column-gap: 40px; padding-block: 16px 40px; align-items: start; gap: 16px 40px; min-height: min(calc(100svh - 84px), 820px); align-content: center; position: relative; }
+  .hero > * { grid-column: 1; }
+  .hero h1 { font-size: clamp(4rem, 7.3vw, 7.6rem); white-space: nowrap; }
+  .bag { grid-column: 2; grid-row: 1 / 7; width: 118%; max-width: none; margin: 0 0 0 -8%; align-self: center; }
+  .lead { font-size: 1.1875rem; }
+  fieldset { max-width: 560px; } fieldset label { font-size: 1.5rem; padding: 14px 18px; }
+  .hero .button { width: auto; justify-self: start; min-width: 320px; min-height: 60px; }
+  .others { display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: auto 1fr; gap: 28px 56px; }
+  .others .list { margin-top: 0; grid-row: 1 / 3; grid-column: 2; }
+  .others > .button { justify-self: start; align-self: start; width: auto; margin: 0; }
+  .list a { grid-template-columns: 150px 1fr auto; gap: 8px 28px; padding: 20px 0; transition: background-color .2s; }
+  .list a:hover { background: #fff; }
+  .list figure { width: 150px; height: 150px; }
+  .list h3 { font-size: 1.75rem; margin-bottom: 8px; } .list p { font-size: 1.0625rem; max-width: 40ch; }
+  .list .price { grid-column: 3; grid-row: 1 / 3; text-align: right; font-size: 1.625rem; margin: 0; padding-right: 16px; }
+  .what { grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .what .pic { height: 100%; max-height: 760px; object-fit: cover; }
+  .keeper { display: grid; grid-template-columns: 1fr 1.5fr; } .keeper img { grid-column: 2; grid-row: 1; height: 100%; object-fit: cover; }
+  .keeper div { align-content: center; padding-block: 72px; }
+  .keeper h2 { font-size: clamp(2rem, 3.4vw, 3.4rem); }
+  .way { grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; } .way h3 { font-size: 2rem; }
+}

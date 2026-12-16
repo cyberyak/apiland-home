@@ -1,8 +1,8 @@
-// Writes the four pages. Run: node build.mjs. Prices were read on apiland.ru on 2026-12-16.
+// Writes the start page and the three bold designs. The calm first versions in v1/ are finished files. Run: node build.mjs. Prices were read on apiland.ru on 2026-12-16.
 import fs from 'fs';
 const SHOP = 'https://apiland.ru', CAT = SHOP + '/#rec661806617', P = SHOP + '/tproduct/421990074-';
 const url = { jelly: P + '184694724391-nativnoe-matochnoe-molochko-premium', mix: P + '203755475843-matochnoe-molochko-v-medu-5-g-matochnogo', drone: P + '336011236511-nativnoe-trutnevoe-molochko', perga: P + '965666259161-pchelinaya-perga', pergaHoney: P + '649357215712-perga-v-medu', pollen: P + '998531821091-piltsa-tsvetochnaya', honey: P + '489470926081-myod-raznotrave-eko-1-litr' };
-const size = { brood: [1100, 619], bag: [1240, 859], logo: [320, 147], 'jelly-honey': [900, 900], drone: [1050, 700], syringes: [837, 560], 'bag-photo': [1050, 700], pollen: [636, 636], 'pollen-tray': [960, 1280], perga: [426, 600], 'perga-jar': [467, 700], honey: [1100, 1067], 'honey-jar': [900, 1198], 'perga-honey': [900, 975], jars: [1680, 974], keeper: [1800, 1202], river: [1800, 788], field: [1600, 900], apiary: [1200, 801], cells: [1500, 844], 'cells-frame': [1500, 844] };
+const size = { 'cut-anton': [985, 1066], 'cut-mix': [700, 815], 'cut-drone': [832, 611], 'cut-jelly': [827, 573], 'cut-honey': [560, 975], 'cut-honeyflowers': [900, 1009], 'cut-pollen': [476, 394], 'cut-perga': [325, 425], 'cut-pergaopen': [426, 518], 'cut-pergahoney': [560, 795], 'cut-keeper': [1263, 1038], 'cut-syringes': [746, 316], brood: [1100, 619], bag: [1240, 859], logo: [320, 147], 'jelly-honey': [900, 900], drone: [1050, 700], syringes: [837, 560], 'bag-photo': [1050, 700], pollen: [636, 636], 'pollen-tray': [960, 1280], perga: [426, 600], 'perga-jar': [467, 700], honey: [1100, 1067], 'honey-jar': [900, 1198], 'perga-honey': [900, 975], jars: [1680, 974], keeper: [1800, 1202], river: [1800, 788], field: [1600, 900], apiary: [1200, 801], cells: [1500, 844], 'cells-frame': [1500, 844] };
 const img = (n, alt, o = '') => `<img src="../img/${n}.webp" width="${size[n][0]}" height="${size[n][1]}" alt="${alt}" ${o || 'loading="lazy"'}>`;
 const rub = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' ₽';
 const checked = '<p class="checked">Цены на 16 декабря 2026 года. Окончательная цена указана на странице товара.</p>';
@@ -38,119 +38,120 @@ ${body}
 </html>
 `);
 
+const lead = 'Маточное молочко, мёд, перга и пыльца. Собираем сами под Юхновом, привозим по всей России.';
+const hits = 'По заказам на apiland.ru за последний год.';
+
 // A
 const A = [
-  ['jelly', 'bag-photo', 'Пакет маточного молочка Apiland', rub(8100), 'Нативное маточное молочко', 'Густое, с кислинкой, сбор июня 2026 года. Замораживаем прямо на пасеке и везём со льдом. 12 г хватает на 40 дней.', 'Взять на 40 дней', 'big'],
-  ['drone', 'brood', 'Рамка с трутневым расплодом на пасеке', rub(6000), 'Трутневое молочко', 'С мёдом один к одному, 250 мл. Едет со льдом.', 'Взять 250 мл', ''],
-  ['honey', 'honey', 'Литровая банка мёда и веточка полевых цветов', rub(1600), 'Мёд «Разнотравье»', '1 литр, 1,4 кг. Донник и десятки луговых трав.', 'Взять литр', 'white'],
-  ['pollen', 'pollen', 'Баночка жёлтой пыльцы', rub(300), 'Весенняя пыльца', '65 г. Ива и одуванчик, сбор мая 2026 года.', 'Попробовать', 'white'],
-  ['perga', 'perga', 'Гранулы перги в открытой банке', rub(1500), 'Перга', '110 г. По вкусу напоминает ржаной хлеб.', 'Взять банку', ''],
-  ['mix', 'jelly-honey', 'Банка маточного молочка с мёдом на фоне ульев', rub(4000), 'Маточное молочко в меду', '500 г, хватает на месяц. Доедет без льда.', 'Взять банку', ''],
-  ['pergaHoney', 'perga-honey', 'Баночка перги в меду', rub(800), 'Перга в меду', '100 мл. Две вещи из улья в одной банке.', 'К чаю', 'white'],
+  ['jelly', 'jelly', 'Пакет маточного молочка Apiland', rub(8100), 'Нативное маточное молочко', 'Густое, с кислинкой, сбор июня 2026 года. Едет со льдом. 12 г хватает на 40 дней.', 'Взять на 40 дней', 'jelly full', 'lilac'],
+  ['drone', 'drone', 'Пакет трутневого молочка Apiland', rub(6000), 'Трутневое молочко', 'С мёдом один к одному, 250 мл', 'Взять', '', 'sky'],
+  ['honey', 'honey', 'Литровая банка мёда', rub(1600), 'Мёд «Разнотравье»', 'Литр, 1,4 кг. Донник и десятки луговых трав', 'Взять литр', 'tall', 'orange'],
+  ['pollen', 'pollen', 'Баночка жёлтой пыльцы', rub(300), 'Весенняя пыльца', '65 г. Ива и одуванчик, май 2026', 'Попробовать', '', 'pink'],
+  ['perga', 'perga', 'Баночка перги', rub(1500), 'Перга', '110 г. На вкус как ржаной хлеб', 'Взять', '', 'green'],
+  ['pergaHoney', 'pergahoney', 'Баночка перги в меду', rub(800), 'Перга в меду', '100 мл. Две вещи из улья в одной банке', 'Взять к чаю', '', 'sky'],
+  ['mix', 'mix', 'Банка маточного молочка с мёдом, подписанная от руки', rub(4000), 'Маточное молочко в меду', '500 г, хватает на месяц. Доедет без льда.', 'Взять банку', 'mix full', 'yellow'],
 ];
-page('a', 'Apiland: мёд, перга и маточное молочко с пасеки', 'Вариант A главной страницы', `
+const crowd = [['pollen', 'pollen', 'Весенняя пыльца', 300, 23], ['honey', 'honey', 'Мёд', 1600, 27], ['mix', 'mix', 'Маточное молочко в меду', 4000, 33], ['perga', 'perga', 'Перга', 1500, 24]];
+page('a', 'Apiland. Сделано пчёлами', 'Вариант A главной страницы', `
 <div class="hero">
-<h1>Покупайте у пчеловода, а не у перекупщика</h1>
-<p>Маточное молочко, мёд, перга и пыльца 2026 года с пасеки Антона Лундина под Юхновом. Доставим по всей России.</p>
-<nav class="chips" aria-label="Товары"><a href="#jelly">Маточное молочко</a><a href="#honey">Мёд</a><a href="#perga">Перга</a><a href="#pollen">Пыльца</a><a href="#drone">Трутневое молочко</a></nav>
-<div class="jars">${img('jars', 'Четыре банки Bee Honey с пергой и мёдом', 'fetchpriority="high"')}</div>
+<h1><span>Сделано</span><span>пчёлами.</span></h1>
+<div class="pitch"><p>${lead}</p><a class="button" href="#goods">Выбрать продукт</a></div>
+<div class="crowd">${crowd.map(([k, pic, name, p, w]) => `<a href="${url[k]}" style="width:${w}%" aria-label="${name}, ${rub(p)}">${img('cut-' + pic, '', 'fetchpriority="high"')}<span class="sticker">${rub(p)}</span></a>`).join('')}</div>
 </div>
-<section class="shelf" id="goods">
-<h2>Часто заказывают</h2>
-<p class="soft">По заказам на apiland.ru за последний год.</p>
-<ul class="goods">
-${A.map(([k, pic, alt, price, name, text, go, cls]) => `<li id="${k}"${cls === 'big' ? ' class="big"' : ''}><a href="${url[k]}"><figure${cls === 'white' ? ' class="white"' : ''}>${img(pic, alt)}</figure><span class="tag">${price}</span><div class="text"><h3>${name}</h3><p>${text}</p></div><span class="go">${go}</span></a></li>`).join('\n')}
+<div class="strip" aria-hidden="true"><p>Молочко • Мёд • Перга • Пыльца • Забрус • Мёд в рамке • Молочко • Мёд • Перга • Пыльца • Забрус • Мёд в рамке • Молочко • Мёд • Перга • Пыльца</p></div>
+<section class="hits" id="goods">
+<header><h2>Хиты пасеки</h2><p>${hits}</p></header>
+<ul class="bento">
+${A.map(([k, pic, alt, price, name, text, go, cls, c]) => `<li class="${cls}" style="--c:var(--${c})"><a href="${url[k]}"><h3>${name}</h3><p>${text}</p><figure>${img('cut-' + pic, alt)}</figure><span class="price">${price}</span><span class="pill">${go}</span></a></li>`).join('\n')}
 </ul>
-<div class="all"><div><h3>На полке есть ещё</h3><p class="soft">Мёд в рамке, забрус и другие продукты пасеки.</p></div><a class="button" href="${CAT}">Открыть весь каталог</a></div>
-${checked}
+<div class="all"><p class="checked">Цены на 16 декабря 2026 года. Окончательная цена указана на странице товара.</p><a class="button" href="${CAT}">Открыть весь каталог</a></div>
 </section>
 <section class="keeper" id="keeper">
-${img('keeper', 'Пчеловод Антон Лундин держит рамку с пчёлами')}
-<div><h2>За каждую банку отвечает Антон Лундин</h2><p>Он зооинженер, диплом писал о маточном молочке. С 2013 года его пасека стоит под Юхновом, рядом с национальным парком «Угра». Ульи не перевозят с места на место.</p><p>Apiland остаётся небольшой семейной компанией: сами контролируем всё от сбора до доставки.</p><a class="more" href="${SHOP}/about">Как устроена пасека</a></div>
+<div><h2>Антон отвечает за каждую банку</h2><p>Антон Лундин, зооинженер. Диплом писал о маточном молочке, с 2013 года держит пасеку под Юхновом, рядом с национальным парком «Угра».</p><p>Компания семейная и небольшая. Всё, от сбора до доставки, под его контролем.</p><a class="more" href="${SHOP}/about">Как устроена пасека</a></div>
+${img('cut-keeper', 'Пчеловод Антон Лундин держит рамку с пчёлами')}
 </section>
 <section class="delivery" id="delivery">
-<div><h2>Замороженное едет со льдом</h2><p class="soft">Маточное и трутневое молочко упаковываем в термосумку или металлический термос. Остальное доставить проще и дешевле.</p></div>
+<div><h2>Холодное едет со льдом</h2><p>Маточное и трутневое молочко упаковываем в термосумку или металлический термос. Остальное доставить проще и дешевле.</p></div>
 <div>${rows([...frozen, dry])}<a class="more" href="${SHOP}/delivery">Все способы и цены</a></div>
 </section>`);
 
-// B
+// B: s and d are the sizes of the month's name on a phone and on a computer
 const B = [
-  ['Май', 'pollen', 'pollen-tray', 'Пыльца в лотке на пасеке', 'Первая пыльца после зимы', 'Зацветают ива и одуванчик, и пчёлы несут первую в году пыльцу.', rub(300), 'банка 65 г', 'Попробовать пыльцу', ''],
-  ['Июнь', 'jelly', 'cells', 'Маточники на рамке над открытым ульем', 'Нативное маточное молочко', 'Густое, с кислинкой. Антон достаёт его из маточников и замораживает прямо на пасеке. 12 г хватает на 40 дней.', rub(8100), '12 г', 'Взять на 40 дней', 'main'],
-  ['Август', 'honey', 'honey', 'Литровая банка мёда и веточка полевых цветов', 'Мёд «Разнотравье»', 'Всё лето в одной банке: донник и десятки луговых трав вокруг пасеки. Промышленных посевов рядом нет.', rub(1600), '1 литр', 'Взять литр мёда', 'jar'],
-  ['Октябрь', 'perga', 'perga', 'Гранулы перги в открытой банке', 'Перга', 'Пыльца, которую пчёлы сами уложили в соты и закрыли мёдом. По вкусу напоминает ржаной хлеб.', rub(1500), 'банка 110 г', 'Взять пергу', ''],
+  ['Май', 'pollen', 'pollen', 'Баночка жёлтой пыльцы', 'Первая пыльца после зимы', 'Зацвели ива и одуванчик, и пчёлы понесли первую в году пыльцу.', rub(300), 'банка 65 г', 'Попробовать пыльцу', '--c:var(--yellow);--s:60vw;--d:23vw;--m:.17em', ''],
+  ['Июнь', 'jelly', 'jelly', 'Пакет маточного молочка Apiland', 'Нативное маточное молочко', 'Густое, с кислинкой. Заморожено прямо на пасеке, едет со льдом. Хватает на 40 дней.', rub(8100), '12 г', 'Взять на 40 дней', '--c:var(--lilac);--s:44vw;--d:18.4vw', 'bag'],
+  ['Август', 'honey', 'honeyflowers', 'Литровая банка мёда и веточка полевых цветов', 'Мёд «Разнотравье»', 'Целое лето в одной банке: донник и десятки луговых трав.', rub(1600), '1 литр', 'Взять литр мёда', '--c:var(--orange);--s:37vw;--d:15vw', ''],
+  ['Октябрь', 'perga', 'round', 'Гранулы перги в открытой банке', 'Перга', 'Пыльца, которую пчёлы сами уложили в соты и закрыли мёдом. На вкус как ржаной хлеб.', rub(1500), 'банка 110 г', 'Взять пергу', '--c:var(--green);--t:var(--pink);--pt:var(--green);--s:31vw;--d:12.4vw', 'round'],
 ];
-page('b', 'Apiland: урожай 2026 года с семейной пасеки', 'Вариант B главной страницы', `
+page('b', 'Apiland. Пчёлы не торопятся. Мы тоже', 'Вариант B главной страницы', `
 <div class="hero">
-<picture><source media="(min-width: 700px)" srcset="../img/anton-wide.webp"><img src="../img/anton-tall.webp" width="1000" height="1778" alt="Пчеловод Антон Лундин с рамкой сот на своей пасеке" fetchpriority="high"></picture>
-<h1>Лето 2026 года уже в банках</h1>
-<p>Пчеловод Антон Лундин собрал его под Юхновом: от майской пыльцы до октябрьской перги. Привезём вам домой.</p>
-<a class="button pale" href="#year">Выбрать свой месяц</a>
+<h1><span>Пчёлы</span> <span>не торопятся.</span> <span>Мы тоже.</span></h1>
+${img('cut-anton', 'Пчеловод Антон Лундин с рамкой сот', 'fetchpriority="high"').replace('<img', '<img class="anton"')}
+<div class="pitch"><p>У каждого продукта свой месяц. Собираем сами под Юхновом, привозим по всей России.</p><a class="button" href="#goods">Выбрать продукт</a></div>
 </div>
-<section class="year" id="year">
-<h2>Что собрали за год</h2>
-<p class="soft">Эти продукты часто заказывают. У каждого свой месяц.</p>
+<section class="year" id="goods">
+<header><h2>Хиты пасеки</h2><p>${hits}<br>Сбор 2026 года, месяц за месяцем.</p></header>
 <ol class="months">
-${B.map(([m, k, pic, alt, name, text, price, unit, go, cls]) => `<li${cls === 'main' ? ' class="main"' : ''}><a href="${url[k]}"><span class="month">${m}</span><figure${cls === 'jar' ? ' class="jar"' : ''}>${img(pic, alt)}</figure><div class="body"><h3>${name}</h3><p>${text}</p><span class="price">${price} <small>${unit}</small></span><span class="go">${go}</span></div></a></li>`).join('\n')}
+${B.map(([m, k, pic, alt, name, text, price, unit, go, st, cls]) => `<li style="${st}"><a href="${url[k]}"><span class="word">${m}</span>${img(pic === 'round' ? 'perga' : 'cut-' + pic, alt).replace('<img', `<img class="${cls}"`)}<div class="info"><h3>${name}</h3><p>${text}</p><span class="price">${price} <small>${unit}</small></span><span class="pill">${go}</span></div></a></li>`).join('\n')}
 </ol>
-<div class="also"><h3>Ещё часто берут</h3><ul>
-<li><a href="${url.drone}">${img('brood', 'Рамка с трутневым расплодом на пасеке')}<div><b>Трутневое молочко с мёдом</b><span class="soft">Один к одному, 250 мл</span><span class="price">${rub(6000)}</span></div></a></li>
-<li><a href="${url.mix}">${img('jelly-honey', 'Банка маточного молочка с мёдом на фоне ульев')}<div><b>Маточное молочко в меду</b><span class="soft">500 г на месяц, доедет без льда</span><span class="price">${rub(4000)}</span></div></a></li>
-</ul><a class="button" href="${CAT}">Открыть весь каталог</a></div>
-${checked}
+<div class="also">
+<a href="${url.drone}" style="--c:var(--pink)">${img('cut-drone', 'Пакет трутневого молочка Apiland')}<div class="info"><h3>Трутневое молочко с мёдом</h3><p>Один к одному, 250 мл. Едет со льдом.</p><span class="price">${rub(6000)}</span><span class="pill">Взять 250 мл</span></div></a>
+<a href="${url.mix}" style="--c:var(--yellow)">${img('cut-mix', 'Банка маточного молочка с мёдом, подписанная от руки')}<div class="info"><h3>Маточное молочко в меду</h3><p>500 г, хватает на месяц. Доедет без льда.</p><span class="price">${rub(4000)}</span><span class="pill">Взять банку</span></div></a>
+</div>
+<div class="all"><a class="button" href="${CAT}">Открыть весь каталог</a>${checked}</div>
 </section>
 <section class="keeper" id="keeper">
-<div><h2>Написал диплом о маточном молочке. И завёл пасеку</h2><p>Меня зовут Антон Лундин, я зооинженер и пчеловод. Моя основная пасека стоит в старинной деревне под Юхновом, рядом с национальным парком «Угра».</p><p class="soft">Мы небольшая семейная компания. Я собираю продукты, слежу за ними до самой доставки и учу других пчеловодов.</p></div>
 ${img('keeper', 'Антон Лундин держит рамку с пчёлами')}
-<ol class="life"><li><b>2003</b><span class="soft">Выбирает пчеловодство в Ветеринарной академии</span></li><li><b>2013</b><span class="soft">Перевозит пасеку в Калужскую область</span></li><li><b>Сейчас</b><span class="soft">Собирает урожай под Юхновом и обучает пчеловодов</span></li></ol>
+<h2><span>Антон</span> <span>Лундин</span></h2>
+<div class="tell"><div><p>Зооинженер и пчеловод. Диплом написал о маточном молочке, а потом завёл свою пасеку: в старинной деревне под Юхновом, рядом с национальным парком «Угра».</p><p>Компания семейная и небольшая. Хотите увидеть всё сами? Приезжайте, только сначала позвоните.</p></div>
+<ol class="life"><li><b>2003</b>Выбирает пчеловодство в Ветеринарной академии</li><li><b>2013</b>Перевозит пасеку в Калужскую область</li><li><b>Сейчас</b>Собирает урожай и учит других пчеловодов</li></ol></div>
 </section>
-<img class="wide" src="../img/river.webp" width="1800" height="788" alt="Лесная река летом" loading="lazy">
 <section class="delivery" id="delivery">
-<div><h2>С пасеки до вашей двери</h2><p class="soft visit">Маточное и трутневое молочко едет замороженным, со льдом.</p><p class="soft visit">Хотите увидеть всё сами? Приезжайте на пасеку, только сначала позвоните.</p></div>
+<div><h2>А вот везём быстро</h2><p>По Москве за 1–2 дня. Маточное и трутневое молочко едет замороженным, со льдом.</p></div>
 <div>${rows([...frozen, dry])}<a class="more" href="${SHOP}/delivery">Все способы и цены</a></div>
 </section>`);
 
 // C
 const C = [
-  ['drone', 'brood', 'Рамка с трутневым расплодом на пасеке', 'Трутневое молочко с мёдом', 'Один к одному, 250 мл. Тоже едет со льдом.', rub(6000), ''],
-  ['mix', 'jelly-honey', 'Банка маточного молочка с мёдом на фоне ульев', 'Маточное молочко в меду', '5 г молочка и 495 г мёда. Доедет без льда, хватает на месяц.', rub(4000), ''],
-  ['honey', 'honey', 'Литровая банка мёда и веточка полевых цветов', 'Мёд «Разнотравье»', '1 литр. Донник и десятки луговых трав рядом с «Угрой».', rub(1600), 'contain'],
-  ['perga', 'perga', 'Гранулы перги в открытой банке', 'Перга', '110 г, сбор октября 2026 года. По вкусу напоминает ржаной хлеб.', rub(1500), ''],
-  ['pollen', 'pollen', 'Баночка жёлтой пыльцы', 'Весенняя пыльца', '65 г, ива и одуванчик, сбор мая 2026 года.', rub(300), ''],
+  ['drone', 'drone', 'Пакет трутневого молочка Apiland', 'Трутневое молочко', 'С мёдом один к одному, 250 мл. Едет со льдом.', rub(6000), 'Взять 250 мл', 'ice'],
+  ['mix', 'mix', 'Банка маточного молочка с мёдом, подписанная от руки', 'Маточное молочко в меду', '500 г, хватает на месяц. Доедет без льда.', rub(4000), 'Взять банку', 'coral'],
+  ['honey', 'honey', 'Литровая банка мёда', 'Мёд «Разнотравье»', 'Литр. Донник и десятки луговых трав.', rub(1600), 'Взять литр', 'pink'],
+  ['perga', 'perga', 'Баночка перги', 'Перга', '110 г. На вкус как ржаной хлеб.', rub(1500), 'Взять пергу', 'blue'],
+  ['pollen', 'pollen', 'Баночка жёлтой пыльцы', 'Весенняя пыльца', '65 г. Ива и одуванчик, май 2026 года.', rub(300), 'Попробовать', 'ice'],
 ];
-page('c', 'Apiland: нативное маточное молочко с пасеки', 'Вариант C главной страницы', `
+page('c', 'Apiland. Из улья. И всё', 'Вариант C главной страницы', `
 <div class="hero">
-<h1><span>12 граммов.</span><span>40 дней.</span><span>Одна пасека.</span></h1>
-${img('bag', 'Пакет нативного маточного молочка Apiland', 'fetchpriority="high"').replace('<img', '<img class="bag"')}
-<p class="lead"><b class="name">Нативное маточное молочко.</b> Густое, с кислинкой, сбор июня 2026 года. Заморожено на пасеке, едет к вам со льдом.</p>
-<fieldset><legend>Сколько взять?</legend>
+<h1><span>Из улья.</span> <span>И всё.</span></h1>
+${img('cut-jelly', 'Пакет нативного маточного молочка Apiland', 'fetchpriority="high"').replace('<img', '<img class="bag"')}
+<div class="buy">
+<p class="lead"><b>Нативное маточное молочко.</b> Густое, с кислинкой, сбор июня 2026 года. Заморожено на пасеке, едет со льдом.</p>
+<fieldset><legend>Сколько взять</legend>
 <label><input type="radio" name="w" checked data-p="${rub(8100)}" data-w="12 г" data-s="По 300 мг в день хватает на 40 дней."> 12 г<small>${rub(8100)}</small></label>
 <label><input type="radio" name="w" data-p="${rub(15000)}" data-w="24 г" data-s="На ${rub(1200)} меньше, чем две упаковки по 12 г."> 24 г<small>${rub(15000)}</small></label>
 <label><input type="radio" name="w" data-p="${rub(21000)}" data-w="36 г" data-s="На ${rub(3300)} меньше, чем три упаковки по 12 г."> 36 г<small>${rub(21000)}</small></label>
 </fieldset>
+<a class="button" id="buy" href="${url.jelly}">Взять 12 г за ${rub(8100)}</a>
 <p class="save" aria-live="polite">По 300 мг в день хватает на 40 дней.</p>
-<a class="button pale" id="buy" href="${url.jelly}">Взять 12 г за ${rub(8100)}</a>
 </div>
-<section class="others" id="goods">
-<div><h2>Что ещё берут с нашей пасеки</h2><p class="soft">Эти пять продуктов тоже часто заказывают.</p></div>
-<ul class="list">
-${C.map(([k, pic, alt, name, text, price, cls]) => `<li><a href="${url[k]}"><figure${cls ? ` class="${cls}"` : ''}>${img(pic, alt)}</figure><div><h3>${name}</h3><p>${text}</p></div><span class="price">${price}</span></a></li>`).join('\n')}
+</div>
+<section class="hits" id="goods">
+<header><h2>Хиты пасеки</h2><p>Кроме маточного молочка часто заказывают вот это.</p></header>
+<ul class="rail" tabindex="0" aria-label="Хиты пасеки">
+${C.map(([k, pic, alt, name, text, price, go, c]) => `<li><a href="${url[k]}"><figure class="arch" style="--c:var(--${c})">${img('cut-' + pic, alt)}</figure><h3>${name}</h3><p>${text}</p><span class="price">${price}</span><span class="pill">${go}</span></a></li>`).join('\n')}
 </ul>
-<a class="button" href="${CAT}">Открыть весь каталог</a>
+<div class="all"><a class="button" href="${CAT}">Открыть весь каталог</a>${checked}</div>
 </section>
 <section class="what">
-${img('cells', 'Маточники на рамке над открытым ульем').replace('<img', '<img class="pic"')}
-<div><h2>Из улья в морозилку. Без порошка и капсул</h2><p>Маточным молочком пчёлы кормят личинок и матку. Нативное значит в исходном виде: каким достали из улья, таким и заморозили.</p>
-${rows([['На вкус', 'Кисловатое, вяжущее, слегка жгучее'], ['В упаковке', '12 шприцев по 1 г: легко отмерить порцию'], ['Хранить', 'В морозилке при −18 °C или холоднее'], ['Не подходит', 'При аллергии на продукты пчеловодства. Перед применением посоветуйтесь с врачом']])}
-${checked}</div>
+${img('cut-syringes', 'Шприцы с маточным молочком').replace('<img', '<img class="pic"')}
+<div><h2>Не порошок. Не капсулы</h2><p>Маточным молочком пчёлы кормят личинок и матку. Нативное значит в исходном виде: каким достали из улья, таким и заморозили.</p>
+${rows([['На вкус', 'Кисловатое, вяжущее, слегка жгучее'], ['В упаковке', '12 шприцев по 1 г: легко отмерить порцию'], ['Хранить', 'В морозилке при −18 °C или холоднее'], ['Не подходит', 'При аллергии на продукты пчеловодства. Перед применением посоветуйтесь с врачом']])}</div>
 </section>
 <section class="keeper" id="keeper">
 ${img('keeper', 'Пчеловод Антон Лундин держит рамку с пчёлами')}
-<div><h2>Антон Лундин изучал молочко ещё в академии</h2><p>Зооинженер, диплом о том, как получают маточное молочко. С 2013 года его семейная пасека стоит под Юхновом, рядом с национальным парком «Угра».</p><p class="soft">Там же Антон собирает мёд, пергу и пыльцу и учит других пчеловодов.</p><a class="more" href="${SHOP}/about">Как устроена пасека</a></div>
+<div><h2>Антон написал о нём диплом</h2><p>Антон Лундин, зооинженер. Изучал, как получают маточное молочко, а с 2013 года собирает его на своей пасеке под Юхновом, рядом с национальным парком «Угра».</p><a class="more" href="${SHOP}/about">Как устроена пасека</a></div>
 </section>
 <section class="cold" id="delivery">
-<h2>Растает в дороге? Отправим новое</h2>
-<ol class="way"><li><h3>Замораживаем</h3><p>Прямо на пасеке, в Калужской области.</p></li><li><h3>Везём со льдом</h3><p>В металлическом термосе или термоконтейнере.</p></li><li><h3>Отвечаем за результат</h3><p>Доставка задержалась и маточное молочко растаяло? Новое отправим за свой счёт.</p></li></ol>
+<h2>Растаяло? Отправим новое</h2>
+<ol class="way"><li><b>Заморозили</b><p>Прямо на пасеке, в Калужской области.</p></li><li><b>Обложили льдом</b><p>В металлическом термосе или термоконтейнере.</p></li><li><b>Привезли</b><p>Если маточное молочко растаяло из-за задержки доставки, новое отправим за свой счёт.</p></li></ol>
 ${rows([...frozen, dry])}
 <a class="more" href="${SHOP}/delivery">Все способы и цены</a>
 </section>
@@ -163,7 +164,7 @@ document.querySelectorAll('[name=w]').forEach(function (r) { r.addEventListener(
 // Start page
 fs.writeFileSync('index.html', `<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Apiland: три варианта главной</title><link rel="stylesheet" href="base.css">
-<style>main{padding:48px var(--pad) 80px;max-width:1100px}h1{font-size:clamp(2.4rem,7vw,5rem)}h1+p{margin-top:18px}ul{margin-top:40px}li a{display:grid;gap:8px;padding:24px 0;border-top:1px solid var(--rule);text-decoration:none}li:last-child a{border-bottom:1px solid var(--rule)}li a:hover h2{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:8px}h2{font-size:clamp(1.7rem,4vw,3rem)}</style></head>
-<body><main><h1>Три варианта главной</h1><p class="soft">Макеты для магазина apiland.ru. Кнопки товаров ведут в настоящий магазин.</p>
-<ul><li><a href="a/"><h2>A. Прилавок</h2><p>Короткий первый экран, товары и цены сразу под ним.</p></a></li><li><a href="b/"><h2>B. Год на пасеке</h2><p>Сначала пчеловод, потом продукты по месяцам сбора.</p></a></li><li><a href="c/"><h2>C. Главный продукт</h2><p>Маточное молочко крупно, вес можно выбрать сразу.</p></a></li></ul></main></body></html>
+<style>body{background:#141413;color:#fff}main{padding:36px var(--pad) 48px}h1{font-size:clamp(1.6rem,4vw,3rem)}h1+p{margin:12px 0 28px;color:#cfccc8}ul{display:grid;gap:12px}li a{display:grid;align-content:space-between;gap:28px;min-height:190px;padding:22px;border-radius:28px;text-decoration:none}li:nth-child(1) a{background:#ff6421;color:#141413}li:nth-child(2) a{background:#ffa3cd;color:#10362b}li:nth-child(3) a{background:#1f35ff;color:#fff2a3}h2{line-height:.95}li:nth-child(1) h2{font:400 2.6rem/1 Dela}li:nth-child(2) h2{font:900 4.2rem/.8 Sofia;text-transform:uppercase}li:nth-child(3) h2{font:800 2.5rem/1 Unbounded;letter-spacing:-.05em}.more{margin-top:20px}@media(min-width:900px){ul{grid-template-columns:repeat(3,1fr)}li a{min-height:420px;padding:32px}}</style></head>
+<body><main><h1>Три варианта главной</h1><p>Макеты для магазина apiland.ru. Кнопки товаров ведут в настоящий магазин.</p>
+<ul><li><a href="a/"><h2>Сделано пчёлами.</h2><p>A. Цветная полка: у каждого продукта свой цвет.</p></a></li><li><a href="b/"><h2>Пчёлы не торопятся. Мы тоже.</h2><p>B. Журнал: Антон на обложке, продукты по месяцам.</p></a></li><li><a href="c/"><h2>Из улья. И всё.</h2><p>C. Премьера: одно маточное молочко крупно, вес сразу.</p></a></li></ul><a class="more" href="v1/">Первые, спокойные версии</a></main></body></html>
 `);
