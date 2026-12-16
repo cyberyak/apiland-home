@@ -68,3 +68,4 @@ fieldset label:has(:focus-visible) { outline: 3px solid var(--hot); outline-offs
   .keeper h2 { font-size: clamp(2rem, 3.4vw, 3.4rem); }
   .way { grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; } .way h3 { font-size: 2rem; }
 }
+.chill { margin-top: 18px; font-size: 1.1875rem; }
