@@ -1,0 +1,33 @@
+/* Draft of the delivery page. Colours and shared blocks come from ../d/style.css. */
+h2 { font-size: clamp(2.3rem, 5vw, 4.6rem); }
+.post { background: var(--light); padding: 24px var(--pad) 48px; display: grid; gap: 34px; overflow: hidden; }
+.post h1 { font-size: 18vw; } .post .text > p { font-size: 1.1875rem; line-height: 1.42; margin: 14px 0 26px; max-width: 34ch; }
+.pick { display: grid; gap: 20px; } .pick fieldset { border: 0; min-width: 0; } .pick legend { font-weight: 600; font-size: 1.1875rem; margin-bottom: 10px; }
+.pick fieldset div { display: flex; flex-wrap: wrap; gap: 8px; } .pick label { position: relative; cursor: pointer; }
+.pick input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pick span { display: flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 99px; background: #fff; font-weight: 500; transition: background-color .15s; }
+.pick label:hover span { background: var(--rule); } .pick input:checked + span { background: var(--ink); color: #fff; } .pick input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* parcel */
+.box { position: relative; background: #d9b384; border-radius: 14px; padding: 62px 20px 34px; }
+.box::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 64px; transform: translateX(-50%); background: #e8cda6; }
+.label { position: relative; background: #fff; border-radius: 6px; padding: 22px 20px 24px; transform: rotate(-1.5deg); min-height: 310px; display: flex; flex-direction: column; box-shadow: 0 2px 0 rgb(20 20 19 / .12); }
+.label.go { animation: stick .35s cubic-bezier(.2, 1.4, .4, 1); } @keyframes stick { from { transform: rotate(3deg) scale(1.05); } }
+.from { color: var(--soft); font-size: .9375rem; padding-bottom: 12px; border-bottom: 2px dashed var(--rule); }
+.to { margin-top: 14px; font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; } .sum { font-size: clamp(2.6rem, 12vw, 3.6rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.05; margin: 4px 0 14px; }
+.days { font-weight: 500; } .also { color: var(--soft); margin-top: 8px; padding-right: 84px; }
+.stamp { position: absolute; right: 12px; bottom: 16px; border: 3px solid #c8401a; color: #c8401a; border-radius: 8px; padding: 4px 10px; font-weight: 650; transform: rotate(-9deg); }
+/* journey */
+.way header { display: grid; gap: 12px; margin-bottom: 28px; } .way ol { display: grid; gap: 12px; }
+.way li { background: var(--c); border-radius: 22px; padding: 20px; } .way b { font-size: 4.5rem; font-weight: 650; letter-spacing: -.06em; line-height: 1; } .way h3 { font-size: 1.5rem; margin: 22px 0 8px; }
+.prices { background: var(--light); } .cols { display: grid; gap: 48px; margin-top: 30px; } .cols h3 { font-size: 1.75rem; margin-bottom: 6px; } .cols h4 { margin: 24px 0 8px; font-size: 1.0625rem; } .cols h3 ~ .rows { margin-top: 18px; } .cols h4 + .rows { margin-top: 0; }
+.self { padding: 0; display: grid; } .self img { width: 100%; aspect-ratio: 5 / 3.4; object-fit: cover; } .self div { padding: 34px var(--pad) var(--gap); display: grid; gap: 18px; justify-items: start; } .self p, .papers p { font-size: 1.1875rem; }
+.papers { background: var(--jelly); display: grid; gap: 22px; } .papers .button { margin-top: 22px; }
+@media (max-width: 480px) { .self .button, .papers .button { width: 100%; } }
+@media (min-width: 900px) {
+  .post { grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; padding-block: 44px 64px; } .post h1 { font-size: 9.4vw; } .post .text > p { font-size: 1.375rem; margin-bottom: 32px; }
+  .box { padding: 96px 44px 60px; } .label { padding: 30px 30px 32px; min-height: 360px; } .sum { font-size: clamp(3rem, 5.4vw, 5rem); } .to { font-size: 2rem; } .days, .also { font-size: 1.125rem; } .stamp { font-size: 1.375rem; right: 22px; bottom: 22px; } .also { padding-right: 130px; }
+  .way header { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 40px; margin-bottom: 40px; } .way ol { grid-template-columns: repeat(3, 1fr); gap: 16px; } .way li { border-radius: 28px; padding: 28px; } .way b { font-size: 7rem; } .way h3 { font-size: 1.75rem; margin-top: 48px; }
+  .cols { grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 44px; } .rows dd { font-size: 1rem; }
+  .self { grid-template-columns: 1.5fr 1fr; } .self img { height: 100%; min-height: 520px; aspect-ratio: auto; } .self div { align-content: center; padding-block: 72px; }
+  .papers { grid-template-columns: 1fr 1.2fr; gap: 56px; }
+}

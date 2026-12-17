@@ -11,3 +11,5 @@ Prices were read on apiland.ru on 2026-12-16. Photos belong to Apiland. Fonts: O
 `blog/` is a draft of the shop's blog: a list and one article, written by `node blog.mjs`, look in `blog/style.css`.
 
 `molochko/` is a draft of the shop page about royal jelly, written by hand. Texts: life-os, `apiland-seo-page-molochko.md`.
+
+`delivery/` is a draft of the delivery page, written by hand. Prices were read on apiland.ru/delivery on 2026-12-17.
