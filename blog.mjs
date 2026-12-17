@@ -41,7 +41,7 @@ const royal = [T + 'pochemu-matochnoe-molochko-nazyvaetsya-korolevskim-zhele', '
 const facts = [T + 'istoriya-poyavleniya-matochnogo-molochka-13-interesnyh-faktov', 'bees-cups', 'Пчёлы на мисочках с маточным молочком', 'История появления маточного молочка: 12 интересных фактов', 'Кто первым его описал и как его изучали.'];
 
 const topics = [
-  ['molochko', 'Маточное молочко', [diff, royal, facts], [
+  ['molochko', 'lilac', 'Маточное молочко', [diff, royal, facts], [
     ['/node/94', 'Как правильно сохранить маточное молочко'],
     ['/node/91', 'В чём разница между трутневым гомогенатом и маточным молочком'],
     [T + 'pchelinoe-molochko-spirtovoy-rastvor-effektivno-li-eto/230', 'Пчелиное молочко, спиртовой раствор. Эффективно ли это?'],
@@ -49,17 +49,17 @@ const topics = [
     [T + 'chto-luchshe-matochnoe-molochko-ili-vitaminy/202', 'Что лучше: маточное молочко или витамины?'],
     [T + 'proizvodstvo-matochnogo-molochka-v-italii', 'Производство маточного молочка в Италии'],
   ]],
-  ['med', 'Мёд и прополис', [
+  ['med', 'honey', 'Мёд и прополис', [
     [T + 'kak-otkazatsya-ot-sahara-i-pereyti-na-myod', 'jar', 'Банка мёда Bee Honey и букет вереска', 'Как отказаться от сахара и перейти на мёд', 'Как заменить сахар мёдом в чае и выпечке.'],
     [T + 'novaya-premium-lineyka-nashego-myoda-bee-honey/224', 'four-jars', 'Четыре банки мёда Bee Honey', 'Новая premium-линейка нашего мёда Bee Honey', 'Каштановый, бортевой, разнотравье: чем отличаются.'],
     [T + 'propolis', 'propolis', 'Кусок прополиса', 'Прополис', 'Что это такое и зачем он нужен пчелиной семье.'],
   ], []],
-  ['pchely', 'Пчёлы и пасека', [
+  ['pchely', 'sage', 'Пчёлы и пасека', [
     [T + 'ugroza-chelovechestvu-pochemu-bessledno-ischezayut-pchely-po-vsemu-miru/203', 'bees', 'Пчёлы на сотах', 'Угроза человечеству. Почему бесследно исчезают пчёлы по всему миру?', 'Что такое коллапс пчелиных семей.'],
     [T + 'biodinamicheskoe-pchelovodstvo-osnovnye-polozheniya', 'two', 'Два пчеловода в саду', 'Биодинамическое пчеловодство, основные положения', 'Ульи, соты, роение и уход: вопросы и ответы.'],
-    [T + 'biodinamicheskoe-pchelovodstvo', 'hive', 'Пчеловоды осматривают улей в горах', 'Биодинамическое пчеловодство', 'Как ухаживают за пчёлами на таких пасеках.'],
-  ], [['/node/92', 'Новости нашей компании в одном посте'], [T + 'sdelano_v_moskve', 'Теперь нашу продукцию можно купить на портале «Сделано в Москве»!']]],
-  ['pokupka', 'Покупка и доставка', [
+    [T + 'sdelano_v_moskve', 'moscow', 'Пчеловод осматривает улей на пасеке', 'Теперь нашу продукцию можно купить на портале «Сделано в Москве»!', 'Семейная пасека на городском портале.'],
+  ], [['/node/92', 'Новости нашей компании в одном посте'], [T + 'biodinamicheskoe-pchelovodstvo', 'Биодинамическое пчеловодство']]],
+  ['pokupka', 'cool', 'Покупка и доставка', [
     [T + 'pchelinoe-matochnoe-molochko-kupit-v-moskve-s-termo-dostavkoy', 'icebox', 'Термобокс с хладагентом', 'Пчелиное маточное молочко купить в Москве с термодоставкой', 'Как замороженное молочко доезжает до вас.'],
     [T + 'pokupka-100-nativnogo-matochnogo-molochka', 'gift', 'Из рук в руки передают жёлтую коробку', 'Покупка 100% нативного маточного молочка', 'На что смотреть: сбор, заморозка, упаковка.'],
     [T + 'mozhno-li-vyvozit-med-i-matochnoe-molochko-iz-rossii-v-es-evropu', 'river', 'Здание Европейского парламента у реки', 'Можно ли вывозить мёд и маточное молочко из России в ЕС', 'Что нужно знать, если берёте их в поездку.'],
@@ -120,20 +120,21 @@ const health = [
 ];
 
 page('blog/index.html', '../', 'Блог Apiland', 'Как хранить маточное молочко, чем отличается мёд и как живут пчёлы.', `
-<div class="head"><h1>Блог</h1><p>Как хранить маточное молочко, чем отличается мёд и как живут пчёлы.</p></div>
-<nav class="topics" aria-label="Темы">${topics.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<a href="#zdorovye">О здоровье</a></nav>
-<a class="lead" href="${ART}/">${pic('../', 'cups', 'Восковые маточники на рамке в солнечном свете', 'fetchpriority="high"')}<div><h2>Как хранить пчелиное молочко</h2><p>Свет, тепло и мороз: что портит маточное молочко и как хранить его правильно.</p><span class="pill">Читать</span></div></a>
-${topics.map(([id, t, cards, more]) => `<section id="${id}"><h2>${t}</h2><ul class="grid">${cards.map(c => card('../', c)).join('\n')}</ul>${more.length ? `<ul class="more-list">${more.map(row).join('\n')}</ul>` : ''}</section>`).join('\n')}
-<section class="health" id="zdorovye"><div><h2>О здоровье</h2><p>В этих статьях мы рассказываем о научных исследованиях и народном опыте. Это не медицинский совет и не замена лечению. При болезни обратитесь к врачу.</p></div>
+<div class="hero"><div class="head"><h1>Блог</h1><p>Как хранить маточное молочко, чем отличается мёд и как живут пчёлы.</p></div>
+<nav class="topics" aria-label="Темы">${topics.map(([id, c, t]) => `<a class="${c}" href="#${id}">${t}</a>`).join('')}<a class="rose" href="#zdorovye">О здоровье</a></nav>
+<a class="lead" href="${ART}/">${pic('../', 'cups', 'Восковые маточники на рамке в солнечном свете', 'fetchpriority="high"')}<div><h2>Как хранить пчелиное молочко</h2><p>Свет, тепло и мороз: что портит маточное молочко и как хранить его правильно.</p><span class="pill">Читать</span></div></a></div>
+${topics.map(([id, c, t, cards, more]) => `<section class="band ${c}" id="${id}"><h2>${t}</h2><ul class="grid">${cards.map(c => card('../', c)).join('\n')}</ul>${more.length ? `<ul class="more-list">${more.map(row).join('\n')}</ul>` : ''}</section>`).join('\n')}
+<section class="band rose health" id="zdorovye"><div><h2>О здоровье</h2><p>В статьях мы рассказываем о научных исследованиях. Это не медицинский совет и не замена лечению. При болезни обратитесь к врачу.</p></div>
 <div><ul class="more-list">${health.slice(0, 6).map(row).join('\n')}</ul><details><summary>Ещё ${health.length - 6} статей</summary><ul class="more-list">${health.slice(6).map(row).join('\n')}</ul></details></div></section>`);
 
 page(`blog/${ART}/index.html`, '../../', 'Как хранить пчелиное молочко', 'Свет, тепло и мороз: что портит маточное молочко и как хранить его правильно.', `
 <article>
-<a class="back" href="../">Все статьи</a>
+<div class="hero"><div class="col"><a class="back" href="../">Все статьи</a>
 <h1>Как хранить пчелиное молочко</h1>
-<p class="intro">Маточное молочко портят свет и тепло. Рассказываем, что при этом происходит и куда его класть дома.</p>
+<p class="intro">Маточное молочко портят свет и тепло. Рассказываем, что при этом происходит и куда его класть дома.</p></div></div>
+<div class="col">
 ${pic('../../', 'cups', 'Восковые маточники на рамке в солнечном свете', 'class="cover" fetchpriority="high"')}
-<div class="short"><h2>Коротко</h2><ul><li>Запас держите в морозилке, при −20 °C.</li><li>Шприц, который едите сейчас, храните в холодильнике.</li><li>Не оставляйте молочко на солнце.</li><li>Повторно не замораживайте.</li></ul></div>
+<div class="short"><h2>Коротко</h2><ul><li>Запас держите в морозилке, при −20 °C.</li><li>Начатый шприц храните в холодильнике, не на солнце.</li><li>Повторно не замораживайте.</li></ul></div>
 <h2>Что портит молочко</h2>
 <p>От нагрева аминокислоты вступают в реакцию с сахарами. Её открыл французский химик Майар, и вы видите её каждый день: так у еды на сковороде появляется поджаристая корочка.</p>
 <p>В маточном молочке идёт та же реакция, только медленно. Чем теплее, тем быстрее. Солнечный свет тоже в ней участвует.</p>
@@ -148,5 +149,6 @@ ${pic('../../', 'cups', 'Восковые маточники на рамке в 
 <p>В термоконтейнере около +6 °C. Сергей Сокольский из НИИ пчеловодства хранил молочко при такой температуре от 3 до 12 месяцев, а потом кормил им будущих маток. Они выросли такими же, как на свежем.</p>
 <p>Но это про перевозку. Дома запас лежит в морозилке, а начатый шприц в холодильнике.</p>
 <a class="goods" href="${SHOP}/tproduct/421990074-184694724391-nativnoe-matochnoe-molochko-premium"><img src="../../img/soft-jelly.webp" width="1200" height="835" alt="Пакет маточного молочка Apiland" loading="lazy"><div><h3>Нативное маточное молочко, 12 г</h3><p>Замороженное, едет со льдом.</p><span class="pill">Посмотреть</span></div></a>
+</div>
 </article>
-<section class="next"><h2>Ещё почитать</h2><ul class="grid">${[diff, royal, facts].map(c => card('../../', c)).join('\n')}</ul></section>`);
+<section class="band lilac next"><h2>Читайте ещё</h2><ul class="grid">${[diff, royal, facts].map(c => card('../../', c)).join('\n')}</ul></section>`);
