@@ -1,0 +1,67 @@
+<!-- Викторина «Кто тут пчеловод?» для блока Тильды T123 (HTML-код). Ничего не хранит и не отправляет.
+     Перед вставкой заменить IMG_CUPS, IMG_BROOD, IMG_PERGA на адреса картинок, загруженных в Тильду. -->
+<style>
+.apq{background:#f3f2f0;color:#141413;padding:clamp(64px,8vw,120px) 0;overflow:hidden;font:400 17px/1.5 Onest,TildaSans,Arial,sans-serif;text-align:left;--apq-pad:clamp(20px,3.4vw,56px)}
+.apq *{box-sizing:border-box;margin:0;padding:0}
+.apq-head{display:grid;gap:12px;margin-bottom:26px;padding:0 var(--apq-pad)}
+.apq h2{font:650 clamp(40px,6.2vw,92.8px)/.96 Onest,TildaSans,Arial,sans-serif;letter-spacing:-.055em;color:inherit;text-wrap:balance}
+.apq p{font-size:17px;line-height:1.5;color:inherit;text-wrap:pretty}
+.apq-cards{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;padding:0 var(--apq-pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--apq-pad);scrollbar-width:none}
+.apq-cards::-webkit-scrollbar{display:none}
+.apq-card{scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.apq-card>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.apq-card>div{padding:18px 16px;display:grid;gap:14px;align-content:start}
+.apq h3{font:600 24px/1.15 Onest,TildaSans,Arial,sans-serif;letter-spacing:-.03em;color:inherit;min-height:2.3em;text-wrap:balance}
+.apq-answers{display:grid;gap:8px}
+.apq button{font:500 17px/1.2 Onest,TildaSans,Arial,sans-serif;color:inherit;text-align:left;min-height:50px;padding:10px 18px;border:0;border-radius:99px;background:#f3f2f0;cursor:pointer;transition:background-color .15s}
+.apq button:hover:enabled{background:#c9c6c2}
+.apq button:disabled{cursor:default;color:#5b5956;opacity:1}
+.apq button.apq-right:disabled{background:#ffc62e;color:#141413}
+.apq button.apq-right:disabled::after{content:': верно';font-weight:650}
+.apq button.apq-wrong:disabled{background:none;box-shadow:inset 0 0 0 1.5px #c9c6c2;text-decoration:line-through}
+.apq button:focus-visible,.apq a:focus-visible{outline:3px solid #141413;outline-offset:3px}
+.apq-tell{display:grid;gap:4px;justify-items:start}
+.apq-tell[hidden]{display:none}
+.apq-tell:focus{outline:none}
+.apq-tell p{animation:apq-pop .3s both}
+.apq a.apq-more{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:#141413;text-decoration:underline #ff6a13 2px;text-underline-offset:6px}
+.apq .apq-score{margin:24px var(--apq-pad) 0;font-size:clamp(24px,3vw,41.6px);font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.apq .apq-score:empty{margin:0}
+@keyframes apq-pop{from{opacity:0;transform:translateY(8px)}}
+@media(min-width:960px){
+.apq-head{grid-template-columns:1fr auto;align-items:end;margin-bottom:40px}
+.apq-head p{max-width:34ch}
+.apq-cards{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:16px;overflow:visible}
+.apq-card{border-radius:28px}
+.apq-card>div{padding:24px;gap:18px}
+.apq h3{font-size:28px}
+.apq .apq-score{margin-top:36px}
+}
+@media(prefers-reduced-motion:reduce){.apq *{animation:none!important;transition:none!important}}
+</style>
+<section class="apq" id="apq">
+<div class="apq-head"><h2>Кто тут пчеловод?</h2><p>Три вопроса. Ошибаться можно, пчёлы не узнают.</p></div>
+<div class="apq-cards">
+<div class="apq-card"><img src="IMG_CUPS" width="1000" height="750" alt="Десятки восковых стаканчиков на столе" loading="lazy"><div><h3>Что это рассыпали на столе?</h3><div class="apq-answers"><button type="button">Вафельные рожки</button><button type="button" class="apq-right">Маточники</button><button type="button">Старые соты</button></div><div class="apq-tell" hidden><p>Это маточники. В них пчёлы складывают маточное молочко, корм для будущей матки.</p><a class="apq-more" href="https://apiland.ru/tproduct/421990074-184694724391-nativnoe-matochnoe-molochko-premium">Маточное молочко, 8 100 ₽</a></div></div></div>
+<div class="apq-card"><img src="IMG_BROOD" width="1100" height="619" alt="Рамка с запечатанным расплодом" loading="lazy"><div><h3>Что пчёлы спрятали за крышечками?</h3><div class="apq-answers"><button type="button">Мёд на зиму</button><button type="button">Запас воска</button><button type="button" class="apq-right">Расплод</button></div><div class="apq-tell" hidden><p>Расплод, то есть будущих пчёл. Каждую ячейку запечатали крышечкой.</p><a class="apq-more" href="https://apiland.ru/#rec661806617">Посмотреть весь каталог</a></div></div></div>
+<div class="apq-card"><img src="IMG_PERGA" width="426" height="600" alt="Гранулы перги в открытой банке" loading="lazy"><div><h3>Из чего пчёлы сделали эту пергу?</h3><div class="apq-answers"><button type="button" class="apq-right">Из пыльцы</button><button type="button">Из воска</button><button type="button">Из прополиса</button></div><div class="apq-tell" hidden><p>Из пыльцы. Пчёлы сами уложили её в соты и закрыли мёдом. На вкус как ржаной хлеб.</p><a class="apq-more" href="https://apiland.ru/tproduct/421990074-965666259161-pchelinaya-perga">Перга, 1 500 ₽</a></div></div></div>
+</div>
+<p class="apq-score" role="status"></p>
+</section>
+<script>
+(function () {
+  var root = document.getElementById('apq'), done = 0, good = 0;
+  var cards = root.querySelectorAll('.apq-card'), score = root.querySelector('.apq-score');
+  cards.forEach(function (card) {
+    var buttons = card.querySelectorAll('button');
+    buttons.forEach(function (b) { b.addEventListener('click', function () {
+      var ok = b.classList.contains('apq-right'), tell = card.querySelector('.apq-tell');
+      buttons.forEach(function (x) { x.disabled = true; });
+      if (!ok) b.classList.add('apq-wrong');
+      tell.hidden = false; tell.tabIndex = -1; tell.focus({ preventScroll: true });
+      done++; if (ok) good++;
+      if (done === cards.length) score.textContent = good + ' из 3. ' + ['Зато честно.', 'Пчёлы вас простят.', 'Почти пчеловод.', 'Можно заводить улей.'][good];
+    }); });
+  });
+})();
+</script>
