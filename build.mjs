@@ -23,7 +23,7 @@ const page = (id, title, desc, body) => fs.writeFileSync(`${id}/index.html`, `<!
 <body>
 <header class="top">
 <a class="logo" href="#top" aria-label="Apiland, в начало страницы">${img('logo', 'Apiland', ' ')}</a>
-<nav aria-label="Главное меню"><a href="#keeper">О пасеке</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a><a class="button" href="${CAT}">Каталог</a></nav>
+<nav aria-label="Главное меню"><a href="#keeper">О пасеке</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a><a class="button" href="${CAT}">Магазин</a></nav>
 </header>
 <main id="top">
 ${body}
@@ -31,7 +31,7 @@ ${body}
 <footer id="contacts">
 <div><p>Спросите, что есть сейчас. С 10:00 до 20:00, без выходных.</p><a class="phone" href="tel:+74952042802">+7 (495) 204-28-02</a><br><a class="mail" href="mailto:info@apiland.ru">info@apiland.ru</a></div>
 <p class="medicine">Товары не являются лекарственными средствами и не предназначены для лечения заболеваний.</p>
-<nav aria-label="Разделы магазина"><a href="${CAT}">Каталог</a><a href="${SHOP}/about">О нас</a><a href="${SHOP}/delivery">Доставка</a><a href="${SHOP}/iplundin">Политика, оферта и реквизиты</a></nav>
+<nav aria-label="Разделы магазина"><a href="${CAT}">Магазин</a><a href="${SHOP}/about">О нас</a><a href="${SHOP}/delivery">Доставка</a><a href="${SHOP}/iplundin">Политика, оферта и реквизиты</a></nav>
 <small><span>Индивидуальный предприниматель Лундин Антон Сергеевич</span><span>ИНН 772472053902, ОГРНИП 313774624901132</span></small>
 </footer>
 </body>
@@ -64,7 +64,7 @@ page('a', 'Apiland. Сделано пчёлами', 'Вариант A главн
 <ul class="bento">
 ${A.map(([k, pic, alt, price, name, text, go, cls, c]) => `<li class="${cls}" style="--c:var(--${c})"><a href="${url[k]}"><h3>${name}</h3><p>${text}</p><figure>${img('cut-' + pic, alt)}</figure><span class="price">${price}</span><span class="pill">${go}</span></a></li>`).join('\n')}
 </ul>
-<div class="all"><p class="checked">Цены на 16 декабря 2026 года. Окончательная цена указана на странице товара.</p><a class="button" href="${CAT}">Открыть весь каталог</a></div>
+<div class="all"><p class="checked">Цены на 16 декабря 2026 года. Окончательная цена указана на странице товара.</p><a class="button" href="${CAT}">Все товары</a></div>
 </section>
 <section class="keeper" id="keeper">
 <div><h2>Антон отвечает за каждую банку</h2><p>Антон Лундин, зооинженер. Диплом писал о маточном молочке, с 2013 года держит пасеку под Юхновом, рядом с национальным парком «Угра».</p><p>Компания семейная и небольшая. Всё, от сбора до доставки, под его контролем.</p><a class="more" href="${SHOP}/about">Как устроена пасека</a></div>
@@ -97,7 +97,7 @@ ${B.map(([m, k, pic, alt, name, text, price, unit, go, st, cls]) => `<li style="
 <a href="${url.drone}" style="--c:var(--pink)">${img('cut-drone', 'Пакет трутневого молочка Apiland')}<div class="info"><h3>Трутневое молочко с мёдом</h3><p>Смесь с мёдом, 250 г. Едет со льдом.</p><span class="price">${rub(6000)}</span><span class="pill">Взять 250 г</span></div></a>
 <a href="${url.mix}" style="--c:var(--yellow)">${img('cut-mix', 'Банка маточного молочка с мёдом, подписанная от руки')}<div class="info"><h3>Маточное молочко в меду</h3><p>500 г, хватает на месяц. Доедет без льда.</p><span class="price">${rub(4000)}</span><span class="pill">Взять банку</span></div></a>
 </div>
-<div class="all"><a class="button" href="${CAT}">Открыть весь каталог</a>${checked}</div>
+<div class="all"><a class="button" href="${CAT}">Все товары</a>${checked}</div>
 </section>
 <section class="keeper" id="keeper">
 ${img('keeper', 'Антон Лундин держит рамку с пчёлами')}
@@ -138,7 +138,7 @@ ${img('cut-jelly', 'Пакет нативного маточного молоч�
 <ul class="rail" tabindex="0" aria-label="Хиты пасеки">
 ${C.map(([k, pic, alt, name, text, price, go, c]) => `<li><a href="${url[k]}"><figure class="arch" style="--c:var(--${c})">${img('cut-' + pic, alt)}</figure><h3>${name}</h3><p>${text}</p><span class="price">${price}</span><span class="pill">${go}</span></a></li>`).join('\n')}
 </ul>
-<div class="all"><a class="button" href="${CAT}">Открыть весь каталог</a>${checked}</div>
+<div class="all"><a class="button" href="${CAT}">Все товары</a>${checked}</div>
 </section>
 <section class="what">
 ${img('cut-syringes', 'Шприцы с маточным молочком').replace('<img', '<img class="pic"')}
@@ -165,7 +165,7 @@ document.querySelectorAll('[name=w]').forEach(function (r) { r.addEventListener(
 const tint = { jelly: 'jelly', drone: 'cool', honey: 'honey', pollen: 'rose', perga: 'sage', pergaHoney: 'sand', mix: 'lilac' };
 const quiz = [
   ['cups', 'Десятки восковых стаканчиков на столе', 'Что это рассыпали на столе?', ['Вафельные рожки', 'Маточники', 'Старые соты'], 1, 'Это маточники. В них пчёлы складывают маточное молочко, корм для будущей матки.', 'jelly', `Маточное молочко, ${rub(8100)}`],
-  ['brood', 'Рамка с запечатанным расплодом', 'Что пчёлы спрятали за крышечками?', ['Мёд на зиму', 'Запас воска', 'Расплод'], 2, 'Расплод, то есть будущих пчёл. Каждую ячейку запечатали крышечкой.', 'all', 'Посмотреть весь каталог'],
+  ['brood', 'Рамка с запечатанным расплодом', 'Что пчёлы спрятали за крышечками?', ['Мёд на зиму', 'Запас воска', 'Расплод'], 2, 'Расплод, то есть будущих пчёл. Каждую ячейку запечатали крышечкой.', 'all', 'Все товары'],
   ['perga', 'Гранулы перги в открытой банке', 'Из чего пчёлы сделали эту пергу?', ['Из пыльцы', 'Из воска', 'Из прополиса'], 0, 'Из пыльцы. Пчёлы сами уложили её в соты и закрыли мёдом. На вкус как ржаной хлеб.', 'perga', `Перга, ${rub(1500)}`],
 ];
 page('d', 'Apiland. Сделано пчёлами', 'Вариант D главной страницы', `
@@ -179,7 +179,7 @@ page('d', 'Apiland. Сделано пчёлами', 'Вариант D главн
 <ul class="bento">
 ${A.map(([k, pic, alt, price, name, text, go, cls]) => `<li class="${cls}" style="--c:var(--${tint[k]})"><a href="${url[k]}"><h3>${name}</h3><p>${text}</p><figure>${img('soft-' + pic, alt)}</figure><span class="price">${price}</span><span class="pill">${go}</span></a></li>`).join('\n')}
 </ul>
-<div class="all">${checked}<a class="button" href="${CAT}">Открыть весь каталог</a></div>
+<div class="all">${checked}<a class="button" href="${CAT}">Все товары</a></div>
 </section>
 <section class="quiz" id="quiz">
 <header><h2>Кто тут пчеловод?</h2><p>Три вопроса. Ошибаться можно, пчёлы не узнают.</p></header>

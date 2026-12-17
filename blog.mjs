@@ -18,7 +18,7 @@ const page = (file, up, title, desc, body) => fs.writeFileSync(file, `<!DOCTYPE 
 <body>
 <header class="top">
 <a class="logo" href="${up}d/" aria-label="Apiland, на главную"><img src="${up}img/logo.webp" width="320" height="147" alt="Apiland"></a>
-<nav aria-label="Главное меню"><a href="${SHOP}/about">О нас</a><a href="${SHOP}/delivery">Доставка</a><a href="${up}blog/" aria-current="true">Блог</a><a href="#contacts">Контакты</a><a class="button" href="${CAT}">Каталог</a></nav>
+<nav aria-label="Главное меню"><a href="${SHOP}/about">О нас</a><a href="${SHOP}/delivery">Доставка</a><a href="${up}blog/" aria-current="true">Блог</a><a href="#contacts">Контакты</a><a class="button" href="${CAT}">Магазин</a></nav>
 </header>
 <main>
 ${body}
@@ -26,7 +26,7 @@ ${body}
 <footer id="contacts">
 <div><p>Спросите, что есть сейчас. С 10:00 до 20:00, без выходных.</p><a class="phone" href="tel:+74952042802">+7 (495) 204-28-02</a><br><a class="mail" href="mailto:info@apiland.ru">info@apiland.ru</a></div>
 <p class="medicine">Товары не являются лекарственными средствами и не предназначены для лечения заболеваний.</p>
-<nav aria-label="Разделы магазина"><a href="${CAT}">Каталог</a><a href="${SHOP}/about">О нас</a><a href="${SHOP}/delivery">Доставка</a><a href="${up}blog/">Блог</a><a href="${SHOP}/iplundin">Политика, оферта и реквизиты</a></nav>
+<nav aria-label="Разделы магазина"><a href="${CAT}">Магазин</a><a href="${SHOP}/about">О нас</a><a href="${SHOP}/delivery">Доставка</a><a href="${up}blog/">Блог</a><a href="${SHOP}/iplundin">Политика, оферта и реквизиты</a></nav>
 <small><span>Индивидуальный предприниматель Лундин Антон Сергеевич</span><span>ИНН 772472053902, ОГРНИП 313774624901132</span></small>
 </footer>
 </body>
