@@ -68,8 +68,8 @@ const topics = [
     [T + 'pokupay', 'Купить маточное молочко в Москве и в регионах России'],
     [T + '1pokupayte-matochnoe-molochko-v-moskve-kaluge-i-po-vsey-rossii', 'Заказать маточное молочко в Москве, Калуге и по всей России!'],
     [T + 'nastoyashchee-matochnoe-molochko-pchyol-tolko-dlya-vas', 'Настоящее маточное молочко пчёл, только для вас!'],
-    [T + 'pchelinoe-matochnoe-molochko-ot-330-rubley-za-1-gramm', 'Пчелиное маточное молочко от 330 рублей за 1 грамм!'],
-    [T + '100-naturalnoe-matochnoe-molochko-cena-300-rubley-za-gramm', '100% натуральное маточное молочко, цена 300 рублей за грамм!'],
+    [T + 'pchelinoe-matochnoe-molochko-ot-330-rubley-za-1-gramm', 'Сколько стоит маточное молочко за грамм'],
+    [T + '100-naturalnoe-matochnoe-molochko-cena-300-rubley-za-gramm', 'Почему маточное молочко трудно собрать'],
     [T + 'otkrytie-novogo-internet-magazina-pcheloprodukcii', 'Открытие нового интернет-магазина пчелопродукции'],
   ]],
 ];
