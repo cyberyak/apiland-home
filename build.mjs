@@ -2,7 +2,7 @@
 import fs from 'fs';
 const SHOP = 'https://apiland.ru', CAT = SHOP + '/#rec661806617', P = SHOP + '/tproduct/421990074-';
 const url = { jelly: P + '184694724391-nativnoe-matochnoe-molochko-premium', mix: P + '203755475843-matochnoe-molochko-v-medu-5-g-matochnogo', drone: P + '336011236511-nativnoe-trutnevoe-molochko', perga: P + '965666259161-pchelinaya-perga', pergaHoney: P + '649357215712-perga-v-medu', pollen: P + '998531821091-piltsa-tsvetochnaya', honey: P + '489470926081-myod-raznotrave-eko-1-litr' };
-const size = { cups: [1000, 750], brood: [1100, 619], 'anton-yard': [1500, 844], 'cut-anton': [985, 1066], 'cut-mix': [700, 815], 'cut-drone': [832, 611], 'cut-jelly': [827, 573], 'cut-honey': [560, 975], 'cut-honeyflowers': [900, 1009], 'cut-pollen': [476, 394], 'cut-perga': [325, 425], 'cut-pergaopen': [426, 518], 'cut-pergahoney': [560, 795], 'cut-keeper': [1263, 1038], 'cut-syringes': [746, 316], bag: [1240, 859], logo: [320, 147], 'jelly-honey': [900, 900], drone: [1050, 700], syringes: [837, 560], 'bag-photo': [1050, 700], pollen: [636, 636], 'pollen-tray': [960, 1280], perga: [426, 600], 'perga-jar': [467, 700], honey: [1100, 1067], 'honey-jar': [900, 1198], 'perga-honey': [900, 975], jars: [1680, 974], keeper: [1800, 1202], river: [1800, 788], field: [1600, 900], apiary: [1200, 801], cells: [1500, 844], 'cells-frame': [1500, 844] };
+const size = { 'soft-jelly': [1200, 835], 'soft-drone': [1200, 879], 'soft-honey': [760, 1279], 'soft-pollen': [720, 588], 'soft-perga': [700, 883], 'soft-pergahoney': [700, 961], 'soft-mix': [800, 897], cups: [1000, 750], brood: [1100, 619], 'anton-yard': [1500, 844], 'cut-anton': [985, 1066], 'cut-mix': [700, 815], 'cut-drone': [832, 611], 'cut-jelly': [827, 573], 'cut-honey': [560, 975], 'cut-honeyflowers': [900, 1009], 'cut-pollen': [476, 394], 'cut-perga': [325, 425], 'cut-pergaopen': [426, 518], 'cut-pergahoney': [560, 795], 'cut-keeper': [1263, 1038], 'cut-syringes': [746, 316], bag: [1240, 859], logo: [320, 147], 'jelly-honey': [900, 900], drone: [1050, 700], syringes: [837, 560], 'bag-photo': [1050, 700], pollen: [636, 636], 'pollen-tray': [960, 1280], perga: [426, 600], 'perga-jar': [467, 700], honey: [1100, 1067], 'honey-jar': [900, 1198], 'perga-honey': [900, 975], jars: [1680, 974], keeper: [1800, 1202], river: [1800, 788], field: [1600, 900], apiary: [1200, 801], cells: [1500, 844], 'cells-frame': [1500, 844] };
 const img = (n, alt, o = '') => `<img src="../img/${n}.webp" width="${size[n][0]}" height="${size[n][1]}" alt="${alt}" ${o || 'loading="lazy"'}>`;
 const rub = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' ₽';
 const checked = '<p class="checked">Цены на 16 декабря 2026 года. Окончательная цена указана на странице товара.</p>';
@@ -172,12 +172,12 @@ page('d', 'Apiland. Сделано пчёлами', 'Вариант D главн
 <div class="hero">
 <div class="text"><h1><span>Сделано</span><span>пчёлами.</span></h1>
 <div class="pitch"><p>${lead}</p><a class="button" href="#goods">Выбрать продукт</a></div></div>
-<div class="crowd"><a class="back" href="${url.jelly}" style="width:74%" aria-label="Нативное маточное молочко, 12 г, ${rub(8100)}">${img('cut-jelly', '', 'fetchpriority="high"')}<span class="sticker">${rub(8100)}</span></a>${crowd.map(([k, pic, name, p, w]) => `<a href="${url[k]}" style="width:${w}%" aria-label="${name}, ${rub(p)}">${img('cut-' + pic, '', 'fetchpriority="high"')}<span class="sticker">${rub(p)}</span></a>`).join('')}</div>
+<div class="crowd"><a class="back" href="${url.jelly}" style="width:74%" aria-label="Нативное маточное молочко, 12 г, ${rub(8100)}">${img('soft-jelly', '', 'fetchpriority="high"')}<span class="sticker">${rub(8100)}</span></a>${crowd.map(([k, pic, name, p, w]) => `<a href="${url[k]}" style="width:${w}%" aria-label="${name}, ${rub(p)}">${img('soft-' + pic, '', 'fetchpriority="high"')}<span class="sticker">${rub(p)}</span></a>`).join('')}</div>
 </div>
 <section class="hits" id="goods">
 <header><h2>Хиты пасеки</h2><p class="soft">${hits}</p></header>
 <ul class="bento">
-${A.map(([k, pic, alt, price, name, text, go, cls]) => `<li class="${cls}" style="--c:var(--${tint[k]})"><a href="${url[k]}"><h3>${name}</h3><p>${text}</p><figure>${img('cut-' + pic, alt)}</figure><span class="price">${price}</span><span class="pill">${go}</span></a></li>`).join('\n')}
+${A.map(([k, pic, alt, price, name, text, go, cls]) => `<li class="${cls}" style="--c:var(--${tint[k]})"><a href="${url[k]}"><h3>${name}</h3><p>${text}</p><figure>${img('soft-' + pic, alt)}</figure><span class="price">${price}</span><span class="pill">${go}</span></a></li>`).join('\n')}
 </ul>
 <div class="all">${checked}<a class="button" href="${CAT}">Открыть весь каталог</a></div>
 </section>
