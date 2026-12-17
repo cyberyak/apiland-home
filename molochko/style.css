@@ -1,0 +1,23 @@
+/* Draft of the royal jelly page. Colours and shared blocks come from ../d/style.css. */
+h1 { font-size: 14.5vw; }
+h2 { font-size: clamp(2.3rem, 5vw, 4.6rem); }
+.lead { background: var(--light); padding: 28px var(--pad) 36px; display: grid; gap: 24px; align-items: center; overflow: hidden; }
+.lead .text { display: grid; gap: 20px; justify-items: start; } .lead p { font-size: 1.1875rem; line-height: 1.42; max-width: 38ch; }
+.lead .button { width: 100%; min-height: 58px; font-size: 1.125rem; } .lead > img { width: 100%; max-height: 420px; object-fit: contain; }
+.two-cards { display: grid; gap: 14px; margin-top: 30px; }
+.two-cards article { background: var(--c); border-radius: 24px; padding: 22px 18px 18px; display: flex; flex-direction: column; }
+.two-cards h3 { font-size: 2rem; } .two-cards figure { height: 240px; margin: 14px 0; } .two-cards figure img { width: 100%; height: 100%; object-fit: contain; }
+.two-cards dl { margin-bottom: 20px; } .two-cards dl div { display: grid; grid-template-columns: 7.2em 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid rgb(20 20 19 / .16); }
+.two-cards dt { color: #4b4843; } .two-cards dd { font-weight: 500; } .two-cards .button { margin-top: auto; }
+.native { background: var(--light); display: grid; gap: 22px; } .native p { font-size: 1.25rem; line-height: 1.45; margin-bottom: 10px; }
+.faq { display: grid; gap: 26px; } .faq details { border-top: 1px solid var(--rule); } .faq details:last-child { border-bottom: 1px solid; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 1.1875rem; font-weight: 500; letter-spacing: -.02em; }
+.faq summary::-webkit-details-marker { display: none; } .faq summary::after { content: "+"; font-size: 1.6rem; line-height: 1; } .faq [open] summary::after { content: "−"; }
+.faq p { padding-bottom: 20px; }
+@media (min-width: 900px) {
+  .lead { grid-template-columns: 1.1fr 1fr; gap: 32px; min-height: min(calc(100svh - 84px), 720px); padding-block: 40px; } h1 { font-size: 7.6vw; }
+  .lead p { font-size: 1.375rem; } .lead .button { width: auto; min-width: 260px; } .lead > img { max-height: 600px; }
+  .two-cards { grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 44px; } .two-cards article { border-radius: 28px; padding: 34px 32px 32px; }
+  .two-cards h3 { font-size: 3rem; } .two-cards figure { height: 340px; } .two-cards .button { align-self: start; }
+  .native, .faq { grid-template-columns: 1fr 1.2fr; gap: 56px; } .native p { font-size: 1.5rem; }
+}
